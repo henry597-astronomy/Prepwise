@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/db/schema';
@@ -9,10 +9,10 @@ import { AppErrorBoundary } from '@/components/AppErrorBoundary';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { ExamsPage } from '@/features/exams/ExamsPage';
 import { PracticePage } from '@/features/practice/PracticePage';
-import { AssistantPage } from '@/features/ai/AssistantPage';
 import { ProfilePage } from '@/features/profiles/ProfilePage';
+import { AuthPage, clearLocalSession, hasLocalSession } from '@/features/auth/AuthPage';
 
-function Shell() {
+function Shell({ onLogout }: { onLogout: () => void }) {
   const isOnline = useConnectivity();
   const pendingCount = useLiveQuery(() => db.syncQueue.where('status').equals('pending').count(), [], 0) ?? 0;
   const failedCount = useLiveQuery(() => db.syncQueue.where('status').equals('failed').count(), [], 0) ?? 0;
@@ -22,29 +22,39 @@ function Shell() {
     document.documentElement.dataset.connection = isOnline ? 'online' : 'offline';
   }, [isOnline]);
 
-  return (
-    <div className="app-frame">
-      <div className="app-glow" aria-hidden="true" />
-      <StatusStrip isOnline={isOnline} pendingCount={pendingCount} failedCount={failedCount} cloudConfigured={cloudConfigured} />
-      <main className="app-main"><AppErrorBoundary><Outlet /></AppErrorBoundary></main>
-      <BottomNav />
-    </div>
-  );
+  return <div className="app-frame">
+    <div className="app-glow" aria-hidden="true" />
+    <StatusStrip isOnline={isOnline} pendingCount={pendingCount} failedCount={failedCount} cloudConfigured={cloudConfigured} />
+    <main className="app-main"><AppErrorBoundary><Outlet context={{ onLogout }} /></AppErrorBoundary></main>
+    <BottomNav />
+  </div>;
 }
 
 export default function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<Shell />}>
-          <Route path="/" element={<DashboardPage />} />
-          <Route path="/exams" element={<ExamsPage />} />
-          <Route path="/practice" element={<PracticePage />} />
-          <Route path="/ai" element={<AssistantPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
-  );
+  const [authenticated, setAuthenticated] = useState(hasLocalSession);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('prepwise-theme') as 'dark' | 'light') ?? 'dark');
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('prepwise-theme', theme);
+  }, [theme]);
+
+  if (!authenticated) return <AuthPage onAuthenticated={() => setAuthenticated(true)} />;
+
+  function logout() {
+    clearLocalSession();
+    setAuthenticated(false);
+  }
+
+  return <BrowserRouter>
+    <Routes>
+      <Route element={<Shell onLogout={logout} />}>
+        <Route path="/" element={<DashboardPage />} />
+        <Route path="/practice" element={<PracticePage />} />
+        <Route path="/exams" element={<ExamsPage />} />
+        <Route path="/profile" element={<ProfilePage theme={theme} onThemeChange={setTheme} onLogout={logout} />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
+  </BrowserRouter>;
 }

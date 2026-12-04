@@ -1,70 +1,26 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Link } from 'react-router-dom';
-import { Bell, ChevronRight, Flame, Menu, MoreHorizontal, Target } from 'lucide-react';
+import { Flame, Target } from 'lucide-react';
 import { db } from '@/db/schema';
 import { IconBadge } from '@/components/IconBadge';
-
-const quickAccess = [
-  { to: '/exams', label: 'Past Exams', helper: 'By subject & year', icon: 'exams' as const, color: '#2667f5' },
-  { to: '/ai', label: 'AI Assistant', helper: 'Get help online', icon: 'ai' as const, color: '#f3bd20' },
-  { to: '/profile', label: 'Study Resources', helper: 'Notes & tips', icon: 'resources' as const, color: '#fa8b18' },
-];
 
 export function DashboardPage() {
   const profile = useLiveQuery(() => db.profiles.get('local-demo'), [], undefined);
   const subjects = useLiveQuery(() => db.subjects.toArray().then((rows) => rows.sort((a, b) => a.name.localeCompare(b.name))), [], []);
   const attempts = useLiveQuery(() => db.attempts.orderBy('updatedAt').reverse().limit(3).toArray(), [], []);
-
   const subjectRows = subjects ?? [];
   const attemptRows = attempts ?? [];
   const displayName = String(profile?.displayName ?? 'Student');
-  const overallProgress = Math.round((subjectRows.reduce((sum, subject) => sum + subject.completedPercent, 0) / Math.max(subjectRows.length, 1)));
+  const overallProgress = Math.round(subjectRows.reduce((sum, subject) => sum + subject.completedPercent, 0) / Math.max(subjectRows.length, 1));
 
-  return (
-    <div className="page dashboard-page">
-      <header className="topbar">
-        <button className="icon-button" aria-label="Open menu"><Menu size={23} /></button>
-        <Link to="/" className="wordmark" aria-label="Prepwise home">Matric<span>Master</span></Link>
-        <button className="icon-button" aria-label="Notifications"><Bell size={21} /></button>
-      </header>
-
-      <section className="welcome-row">
-        <div className="avatar">{displayName.charAt(0)}</div>
-        <div className="welcome-copy">
-          <p className="eyebrow">Welcome back,</p>
-          <h1>{displayName}!</h1>
-          <p className="muted">Keep going towards your goals <span className="spark">✦</span></p>
-        </div>
-        <div className="streak-card"><Flame size={18} fill="currentColor" /><strong>{profile?.streak ?? 7}</strong><span>Day streak</span></div>
-      </section>
-
-      <section className="goal-card">
-        <div className="goal-icon"><Target size={30} /></div>
-        <div className="goal-content">
-          <p className="eyebrow">Your goal</p>
-          <h2>{profile?.goal ?? 'Score 90%+ in the Matric Exam'}</h2>
-          <div className="progress-row"><div className="progress-track"><div className="progress-fill" style={{ width: `${overallProgress}%` }} /></div><strong>{overallProgress}%</strong></div>
-        </div>
-      </section>
-
-      <section className="section-block">
-        <div className="section-heading"><h2>Quick access</h2><MoreHorizontal size={20} className="muted-icon" /></div>
-        <div className="quick-grid">
-          {quickAccess.map((item) => <Link to={item.to} className="quick-card" key={item.to}><IconBadge name={item.icon} color={item.color} size="small" /><span><strong>{item.label}</strong><small>{item.helper}</small></span><ChevronRight size={16} className="quick-arrow" /></Link>)}
-        </div>
-      </section>
-
-      <section className="section-block subjects-section">
-        <div className="section-heading"><h2>Subjects</h2><Link to="/exams">See all <ChevronRight size={16} /></Link></div>
-        <div className="subject-scroller">
-          {subjectRows.map((subject) => <Link to={`/exams?subject=${subject.slug}`} className="subject-item" key={subject.id}><IconBadge name={subject.icon as 'calculator'} color={subject.color} /><strong>{subject.shortName}</strong><small>{subject.completedPercent}% done</small></Link>)}
-        </div>
-      </section>
-
-      <section className="revision-card">
-        <div><p className="eyebrow">Exam trail</p><h2>{attemptRows.length ? 'You are building momentum.' : 'Your first exam is ready.'}</h2><p className="muted">Choose a subject and year to start. Your progress is saved on this device first.</p></div>
-        <Link to="/exams" className="primary-button">Choose exam</Link>
-      </section>
-    </div>
-  );
+  return <div className="page dashboard-page">
+    <header className="topbar"><div className="wordmark">Prepwise<span>.</span></div><span className="home-label">Home</span></header>
+    <section className="welcome-row">
+      <div className="avatar">{displayName.charAt(0)}</div>
+      <div className="welcome-copy"><p className="eyebrow">Welcome back,</p><h1>{displayName}!</h1><p className="muted">Keep going towards your goals <span className="spark">✦</span></p></div>
+      <div className="streak-card"><Flame size={18} fill="currentColor" /><strong>{profile?.streak ?? 0}</strong><span>Day streak</span></div>
+    </section>
+    <section className="goal-card"><div className="goal-icon"><Target size={30} /></div><div className="goal-content"><p className="eyebrow">Your goal</p><h2>{profile?.goal ?? 'Score 90%+ in the Matric Exam'}</h2><div className="progress-row"><div className="progress-track"><div className="progress-fill" style={{ width: `${overallProgress}%` }} /></div><strong>{overallProgress}%</strong></div></div></section>
+    <section className="section-block subjects-section"><div className="section-heading"><h2>Subjects</h2><span className="muted">Your study progress</span></div><div className="subject-scroller">{subjectRows.map((subject) => <div className="subject-item" key={subject.id}><IconBadge name={subject.icon as 'calculator'} color={subject.color} /><strong>{subject.shortName}</strong><small>{subject.completedPercent}% done</small></div>)}</div></section>
+    <section className="revision-card"><div><p className="eyebrow">Study overview</p><h2>{attemptRows.length ? 'You are building momentum.' : 'Your study space is ready.'}</h2><p className="muted">Use Practice to answer questions and Library to browse subjects and exam years. Your progress is saved on this device.</p></div></section>
+  </div>;
 }
