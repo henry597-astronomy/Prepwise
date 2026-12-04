@@ -1,14 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, RotateCcw, Save, Star } from 'lucide-react';
-import { Navigate, useSearchParams } from 'react-router-dom';
-import { completeAttempt, createAttempt, db, toggleBookmark, type Question } from '@/db/schema';
+import { useSearchParams } from 'react-router-dom';
+import { completeAttempt, createAttempt, db, toggleBookmark, type Exam, type Question, type Subject } from '@/db/schema';
 import { answerQuestion, loadPracticeQuestions } from './practice-data';
+import { IconBadge } from '@/components/IconBadge';
 
 function formatTime(seconds: number) {
   const minutes = Math.floor(seconds / 60).toString().padStart(2, '0');
   const remaining = (seconds % 60).toString().padStart(2, '0');
   return `${minutes}:${remaining}`;
+}
+
+function PracticeChooser({ subjects, exams, onChoose }: { subjects: Subject[]; exams: Exam[]; onChoose: (examId: string) => void }) {
+  return <div className="page inner-page practice-chooser"><header className="inner-header"><div><p className="eyebrow">Practice library</p><h1>Choose a subject</h1><p className="muted">Pick an exam category to begin a focused practice session.</p></div></header><div className="practice-category-grid">{subjects.map((subject) => { const subjectExams = exams.filter((exam) => exam.subjectId === subject.id).sort((a, b) => b.year - a.year); return <article className={`practice-category-card subject-choice-${subject.slug}`} key={subject.id}><div className="practice-category-heading"><IconBadge name={subject.icon as 'calculator'} color={subject.color} size="large" /><div><span>{subject.name}</span><strong>Practice zone</strong></div></div><p>{subjectExams.length ? `${subjectExams.length} exam ${subjectExams.length === 1 ? 'year' : 'years'} available` : 'Coming soon'}</p><div className="practice-year-row">{subjectExams.map((exam) => <button className="practice-year-button" key={exam.id} onClick={() => onChoose(exam.id)}>{exam.year}<ArrowRight size={14} /></button>)}</div></article>; })}</div></div>;
 }
 
 export function PracticePage() {
@@ -51,7 +56,7 @@ export function PracticePage() {
   const nextQuestion = () => { if (currentIndex >= questions.length - 1) { if (attemptId) void completeAttempt(attemptId, score + (selected === current?.answerIndex ? 1 : 0), questions.length); setFinished(true); } else { setCurrentIndex((value) => value + 1); setSelected(undefined); setSubmitted(false); } };
   const restart = () => { setSearchParams({ exam: selectedExam?.id ?? '' }); setAttemptId(undefined); setCurrentIndex(0); setSelected(undefined); setSubmitted(false); setScore(0); setFinished(false); setSecondsLeft(0); };
 
-  if (!selectedExam) return <Navigate to="/exams" replace />;
+  if (!selectedExam) return <PracticeChooser subjects={subjects} exams={exams} onChoose={(examId) => setSearchParams({ exam: examId })} />;
   if (!questions.length) return <div className="page inner-page"><button className="back-link" onClick={() => setSearchParams({})}><ArrowLeft size={16} /> Choose another test</button><div className="empty-state"><p className="eyebrow">{selectedSubject?.name} · {selectedExam.year}</p><h1>Practice content is not imported yet.</h1><p className="muted">This year is listed in the library, but its local questions are still waiting for an exam package import.</p></div></div>;
   if (finished) return <div className="page inner-page practice-result"><div className="result-icon"><CheckCircle2 size={42} /></div><p className="eyebrow">Practice complete</p><h1>{score} / {questions.length}</h1><p className="muted">Your result was saved locally. {secondsLeft === 0 ? 'The timer reached zero.' : 'Nice work.'}</p><div className="result-actions"><button className="primary-button" onClick={restart}><RotateCcw size={17} /> Try again</button><button className="secondary-button"><Save size={17} /> Review later</button></div></div>;
 

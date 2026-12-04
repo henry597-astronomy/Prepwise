@@ -7,11 +7,11 @@ import { BottomNav } from '@/components/BottomNav';
 import { StatusStrip } from '@/components/StatusStrip';
 import { AppErrorBoundary } from '@/components/AppErrorBoundary';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
-import { ExamsPage } from '@/features/exams/ExamsPage';
 import { PracticePage } from '@/features/practice/PracticePage';
 import { ProfilePage } from '@/features/profiles/ProfilePage';
 import { AuthPage, clearLocalSession, hasLocalSession } from '@/features/auth/AuthPage';
 import { FloatingAssistant } from '@/components/FloatingAssistant';
+import { ResourcesPage } from '@/features/resources/ResourcesPage';
 
 function Shell({ onLogout }: { onLogout: () => void }) {
   const isOnline = useConnectivity();
@@ -53,7 +53,7 @@ export default function App() {
       <Route element={<Shell onLogout={logout} />}>
         <Route path="/" element={<DashboardPage />} />
         <Route path="/practice" element={<PracticePage />} />
-        <Route path="/exams" element={<ExamsPage />} />
+        <Route path="/exams" element={<ResourcesPage />} />
         <Route path="/profile" element={<ProfilePage theme={theme} onThemeChange={setTheme} onLogout={logout} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
