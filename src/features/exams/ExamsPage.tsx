@@ -6,9 +6,9 @@ import { db, type Exam, type Subject } from '@/db/schema';
 import { IconBadge } from '@/components/IconBadge';
 
 function SubjectCard({ subject, examCount, onSelect }: { subject: Subject; examCount: number; onSelect: () => void }) {
-  return <button className="subject-choice-card" onClick={onSelect}>
+  return <button className={`subject-choice-card subject-choice-${subject.slug}`} onClick={onSelect}>
     <IconBadge name={subject.icon as 'calculator'} color={subject.color} size="large" />
-    <span><strong>{subject.name}</strong><small>{examCount} {examCount === 1 ? 'year' : 'years'} available</small></span>
+    <span><strong>{subject.name}</strong><small>{examCount} {examCount === 1 ? 'year' : 'years'} available · Explore papers</small></span>
     <ArrowRight size={18} className="quick-arrow" />
   </button>;
 }

@@ -14,6 +14,11 @@ export function DashboardPage() {
 
   return <div className="page dashboard-page">
     <header className="topbar"><div className="wordmark">Prepwise<span>.</span></div><span className="home-label">Home</span></header>
+    <section className="home-hero" aria-label="Prepwise study space">
+      <img src="/study-banner.jpg" alt="Prepwise study campus" />
+      <div className="home-hero-shade" />
+      <div className="home-hero-copy"><p className="eyebrow">Your study space</p><h2>Build your next breakthrough.</h2><p>Learn steadily, practice confidently.</p></div>
+    </section>
     <section className="welcome-row">
       <div className="avatar">{displayName.charAt(0)}</div>
       <div className="welcome-copy"><p className="eyebrow">Welcome back,</p><h1>{displayName}!</h1><p className="muted">Keep going towards your goals <span className="spark">✦</span></p></div>

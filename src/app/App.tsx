@@ -11,6 +11,7 @@ import { ExamsPage } from '@/features/exams/ExamsPage';
 import { PracticePage } from '@/features/practice/PracticePage';
 import { ProfilePage } from '@/features/profiles/ProfilePage';
 import { AuthPage, clearLocalSession, hasLocalSession } from '@/features/auth/AuthPage';
+import { FloatingAssistant } from '@/components/FloatingAssistant';
 
 function Shell({ onLogout }: { onLogout: () => void }) {
   const isOnline = useConnectivity();
@@ -27,6 +28,7 @@ function Shell({ onLogout }: { onLogout: () => void }) {
     <StatusStrip isOnline={isOnline} pendingCount={pendingCount} failedCount={failedCount} cloudConfigured={cloudConfigured} />
     <main className="app-main"><AppErrorBoundary><Outlet context={{ onLogout }} /></AppErrorBoundary></main>
     <BottomNav />
+    <FloatingAssistant />
   </div>;
 }
 
