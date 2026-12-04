@@ -2,7 +2,12 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { seedDemoData } from '@/db/schema';
 import App from '@/app/App';
-import '@/styles.css';
+import styles from '@/styles.css?inline';
+
+const styleElement = document.createElement('style');
+styleElement.setAttribute('data-prepwise-styles', 'inline');
+styleElement.textContent = styles;
+document.head.appendChild(styleElement);
 
 const CACHE_RESET_KEY = 'prepwise-style-cache-reset-v2';
 
