@@ -16,7 +16,7 @@ function SubjectCard({ subject, examCount, onSelect }: { subject: Subject; examC
 function YearCard({ exam, subject, onPractice }: { exam: Exam; subject: Subject; onPractice: () => void }) {
   return <article className={`exam-card year-card exam-card-${subject.slug}`}>
     <div className="exam-card-banner"><div className="exam-banner-subject"><IconBadge name={subject.icon as 'calculator'} color={subject.color} size="large" /><span><small>{subject.name} study set</small><strong>{exam.year} practice</strong></span></div><span className="exam-banner-mark">{exam.questionCount} Q</span></div>
-    <div className="exam-card-top"><span className="package-label">Package {exam.packageVersion}</span>{exam.downloaded ? <span className="downloaded-label"><Check size={13} /> Offline ready</span> : <span className="online-label"><LockKeyhole size={13} /> Online</span>}</div>
+    <div className="exam-card-top"><span className="package-label">Package {exam.packageVersion}</span>{exam.downloaded ? <span className="downloaded-label"><Check size={13} /> Offline ready</span> : <span className="downloaded-label"><LockKeyhole size={13} /> Available on device</span>}</div>
     <h2>{exam.year}</h2>
     <p>{exam.title} · {exam.questionCount} questions · {exam.durationMinutes} min</p>
     <div className="exam-card-footer"><span>{exam.downloaded ? 'Ready to practice offline' : 'Content will be available after import'}</span>{exam.downloaded ? <Link className="ghost-button" to={`/practice?exam=${exam.id}`} onClick={onPractice} aria-label={`Practice ${exam.year}`}><BookOpen size={16} />Practice</Link> : <button className="ghost-button" disabled aria-label={`Practice ${exam.year}`}><LockKeyhole size={16} />Unavailable</button>}</div>
