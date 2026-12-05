@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BookOpenCheck, Flame, Lightbulb, Target, Trophy } from 'lucide-react';
+import { BookOpenCheck, Lightbulb, Target, Trophy } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/db/schema';
 
@@ -27,7 +27,7 @@ export function DashboardPage() {
   });
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setShowQuote(false), 10000);
+    const timer = window.setTimeout(() => setShowQuote(false), 16000);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -54,7 +54,6 @@ export function DashboardPage() {
     <section className="welcome-row">
       <div className="avatar">{displayName.charAt(0)}</div>
       <div className="welcome-copy"><p className="eyebrow">Welcome back,</p><h1>{displayName}!</h1><p className="muted">Keep going towards your goals <span className="spark">✦</span></p></div>
-      <div className="streak-card"><Flame size={18} fill="currentColor" /><strong>{profile?.streak ?? 0}</strong><span>Day streak</span></div>
     </section>
     <section className={`daily-widget daily-widget-${widgets[activeWidget].tone}`} aria-live="polite"><div className="daily-widget-icon"><WidgetIcon size={31} /></div><div className="daily-widget-copy"><p className="eyebrow">{widgets[activeWidget].label}</p><h2>{widgets[activeWidget].title}</h2><p>{widgets[activeWidget].detail}</p></div><div className="daily-widget-dots" aria-label="Study widget slides">{widgets.map((widget, index) => <button key={widget.label} aria-label={`Show ${widget.label}`} className={index === activeWidget ? 'active' : ''} onClick={() => setActiveWidget(index)} />)}</div></section>
   </div>;

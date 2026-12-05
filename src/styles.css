@@ -181,3 +181,5 @@ h1, h2, p { margin-top: 0; }
 @media (max-width: 600px) { .dashboard-page .topbar { margin-top: -22px; } }
 
 .quote-splash { animation-delay: 9.5s; animation-duration: .5s; }
+
+.quote-splash { animation-delay: 15.5s; animation-duration: .5s; }
