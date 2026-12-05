@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Bot, ChevronUp, Send, Sparkles, X } from 'lucide-react';
+import { Send, Sparkles, X } from 'lucide-react';
 
 const starterPrompts = ['Explain this topic', 'Give me a study tip', 'Help me revise'];
 
@@ -75,5 +75,5 @@ export function FloatingAssistant() {
     <form className="floating-assistant-input" onSubmit={submit}><input value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Type your question…" aria-label="Type your question" disabled={isThinking} /><button type="submit" aria-label="Send question" disabled={isThinking}><Send size={17} /></button></form>
   </section>;
 
-  return <button className="floating-assistant collapsed" style={{ bottom }} onPointerDown={beginDrag} onPointerUp={openFromTouch} aria-label="Open Prepwise AI assistant"><span className="assistant-orb"><Bot size={19} /></span><span>Ask AI</span><ChevronUp size={15} /></button>;
+  return <button className="floating-assistant collapsed professor-pet" style={{ bottom }} onPointerDown={beginDrag} onPointerUp={openFromTouch} aria-label="Open Prepwise AI professor assistant"><img src="/icons/assistant-professor-cat.png" alt="Professor cat AI assistant" /></button>;
 }
