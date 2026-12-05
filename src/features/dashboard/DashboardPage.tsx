@@ -63,11 +63,8 @@ export function DashboardPage() {
     <section className="home-hero" aria-label="Prepwise study space">
       <img src="/study-banner.jpg" alt="Prepwise study campus" />
       <div className="home-hero-shade" />
+      <div className="home-hero-welcome"><div className="avatar">{displayName.charAt(0)}</div><div className="welcome-copy"><p className="eyebrow">Welcome back,</p><h1>{displayName}!</h1><p>Ready for your next breakthrough?</p></div></div>
       <div className="home-hero-copy"><p className="eyebrow">Your study space</p><h2>Build your next breakthrough.</h2><p>Learn steadily, practice confidently.</p></div>
-    </section>
-    <section className="welcome-row">
-      <div className="avatar">{displayName.charAt(0)}</div>
-      <div className="welcome-copy"><p className="eyebrow">Welcome back,</p><h1>{displayName}!</h1><p className="muted">Keep going towards your goals <span className="spark">✦</span></p></div>
     </section>
     <section className={`daily-widget daily-widget-${widgets[activeWidget].tone}`} aria-live="polite"><div className="daily-widget-icon"><WidgetIcon size={31} /></div><div className="daily-widget-copy"><p className="eyebrow">{widgets[activeWidget].label}</p><h2>{widgets[activeWidget].title}</h2><p>{widgets[activeWidget].detail}</p></div><div className="daily-widget-dots" aria-label="Study widget slides">{widgets.map((widget, index) => <button key={widget.label} aria-label={`Show ${widget.label}`} className={index === activeWidget ? 'active' : ''} onClick={() => setActiveWidget(index)} />)}</div></section>
   </div>;
