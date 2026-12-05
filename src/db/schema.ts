@@ -1,4 +1,5 @@
 import Dexie, { type Table } from 'dexie';
+import { physics2018Packages } from './physics-2018';
 
 export type SyncState = 'synced' | 'pending' | 'failed';
 
@@ -42,7 +43,7 @@ export interface Question {
   order: number;
   prompt: string;
   options: string[];
-  answerIndex: number;
+  answerIndex: number | null;
   explanation: string;
 }
 
@@ -163,6 +164,12 @@ export async function seedDemoData() {
   if ((await db.subjects.count()) === 0) await db.subjects.bulkAdd(demoSubjects);
   if ((await db.exams.count()) === 0) await db.exams.bulkAdd(demoExams);
   if ((await db.questions.count()) === 0) await db.questions.bulkAdd(demoQuestions);
+  const physicsSubject = demoSubjects.find((subject) => subject.id === 'physics');
+  if (physicsSubject) await db.subjects.put(physicsSubject);
+  for (const [examId, packageData] of Object.entries(physics2018Packages)) {
+    await db.exams.put({ id: examId, subjectId: 'physics', title: packageData.title, year: packageData.year, questionCount: packageData.questions.length, durationMinutes: packageData.durationMinutes, packageVersion: '2018.1', downloaded: true, updatedAt: Date.now() });
+    await db.questions.bulkPut(packageData.questions.map((question, index) => ({ id: `${examId}-q-${question.sourceNumber}`, examId, order: index + 1, prompt: question.prompt, options: question.options, answerIndex: null, explanation: 'The source PDF contains questions and options only; no answer key was provided.' })));
+  }
   if ((await db.downloads.count()) === 0) {
     await db.downloads.bulkAdd([
       { id: 'download-math-2025', kind: 'exam-package', label: 'Mathematics 2025', version: 'v2025.1', status: 'ready', sizeLabel: '2.4 MB', updatedAt: Date.now() },

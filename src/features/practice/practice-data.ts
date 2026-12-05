@@ -5,9 +5,9 @@ export async function loadPracticeQuestions(examId = 'math-2025-p1') {
 }
 
 export async function answerQuestion(attemptId: string, question: Question, selectedIndex: number) {
-  const isCorrect = selectedIndex === question.answerIndex;
+  const isCorrect = question.answerIndex !== null && selectedIndex === question.answerIndex;
   await recordResponse({ attemptId, questionId: question.id, selectedIndex, isCorrect });
-  return isCorrect;
+  return question.answerIndex === null ? null : isCorrect;
 }
 
 export { createAttempt };
