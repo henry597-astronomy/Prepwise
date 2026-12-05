@@ -11,6 +11,8 @@ const quotes = [
   ['Confucius', 'It does not matter how slowly you go as long as you do not stop.'],
 ];
 
+let quoteShownThisAppSession = false;
+
 export function DashboardPage() {
   const profile = useLiveQuery(() => db.profiles.get('local-demo'), [], undefined);
   const attempts = useLiveQuery(() => db.attempts.orderBy('updatedAt').reverse().limit(3).toArray(), [], []);
@@ -18,7 +20,11 @@ export function DashboardPage() {
   const displayName = String(profile?.displayName ?? 'Student');
   const [activeWidget, setActiveWidget] = useState(0);
   const [quote] = useState(() => quotes[Math.floor(Math.random() * quotes.length)]);
-  const [showQuote, setShowQuote] = useState(true);
+  const [showQuote, setShowQuote] = useState(() => {
+    if (quoteShownThisAppSession) return false;
+    quoteShownThisAppSession = true;
+    return true;
+  });
 
   useEffect(() => {
     const timer = window.setTimeout(() => setShowQuote(false), 2200);
@@ -51,6 +57,5 @@ export function DashboardPage() {
       <div className="streak-card"><Flame size={18} fill="currentColor" /><strong>{profile?.streak ?? 0}</strong><span>Day streak</span></div>
     </section>
     <section className={`daily-widget daily-widget-${widgets[activeWidget].tone}`} aria-live="polite"><div className="daily-widget-icon"><WidgetIcon size={31} /></div><div className="daily-widget-copy"><p className="eyebrow">{widgets[activeWidget].label}</p><h2>{widgets[activeWidget].title}</h2><p>{widgets[activeWidget].detail}</p></div><div className="daily-widget-dots" aria-label="Study widget slides">{widgets.map((widget, index) => <button key={widget.label} aria-label={`Show ${widget.label}`} className={index === activeWidget ? 'active' : ''} onClick={() => setActiveWidget(index)} />)}</div></section>
-    <section className="revision-card"><div><p className="eyebrow">Study overview</p><h2>{attemptRows.length ? 'You are building momentum.' : 'Your study space is ready.'}</h2><p className="muted">Use Practice to answer questions and Library to browse resources. Your progress is saved on this device.</p></div></section>
   </div>;
 }
