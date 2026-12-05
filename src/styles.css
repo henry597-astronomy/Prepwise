@@ -186,3 +186,6 @@ h1, h2, p { margin-top: 0; }
 
 /* The quote splash is timed by React for exactly 16 seconds on cold startup. */
 .quote-splash { animation: none; }
+
+/* Keep shell controls out of the cold-start quote loading page. */
+body:has(.quote-loading) .bottom-nav, body:has(.quote-loading) .floating-assistant { display: none !important; }
