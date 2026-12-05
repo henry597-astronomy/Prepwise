@@ -21,6 +21,7 @@ export function DashboardPage() {
   const displayName = String(profile?.displayName ?? 'Student');
   const [activeWidget, setActiveWidget] = useState(0);
   const [quote] = useState(() => quotes[Math.floor(Math.random() * quotes.length)]);
+  const [loadingProgress, setLoadingProgress] = useState(0);
   const [showQuote, setShowQuote] = useState(() => {
     if (quoteShownThisAppSession) return false;
     quoteShownThisAppSession = true;
@@ -31,6 +32,16 @@ export function DashboardPage() {
     if (!showQuote) return;
     const timer = window.setTimeout(() => setShowQuote(false), QUOTE_SPLASH_DURATION_MS);
     return () => window.clearTimeout(timer);
+  }, [showQuote]);
+
+  useEffect(() => {
+    if (!showQuote) return;
+    const startedAt = performance.now();
+    const timer = window.setInterval(() => {
+      const elapsed = performance.now() - startedAt;
+      setLoadingProgress(Math.min(100, Math.round((elapsed / QUOTE_SPLASH_DURATION_MS) * 100)));
+    }, 100);
+    return () => window.clearInterval(timer);
   }, [showQuote]);
 
   useEffect(() => {
@@ -45,7 +56,7 @@ export function DashboardPage() {
   ];
   const WidgetIcon = widgets[activeWidget].icon;
 
-  if (showQuote) return <div className="quote-splash quote-loading" role="status" aria-busy="true"><img className="quote-splash-logo" src="/icons/intetance-logo-192.png" alt="Intetance Exam Preparation" /><p className="eyebrow">Today’s thought</p><blockquote>“{quote[1]}”</blockquote><cite>— {quote[0]}</cite></div>;
+  if (showQuote) return <div className="quote-splash quote-loading" role="status" aria-busy="true"><img className="quote-splash-logo" src="/icons/intetance-logo-192.png" alt="Intetance Exam Preparation" /><p className="eyebrow">Today’s thought</p><blockquote>“{quote[1]}”</blockquote><cite>— {quote[0]}</cite><div className="quote-loading-space" /><div className="quote-loading-status"><span>Preparing your study space…</span><strong>{loadingProgress}%</strong></div><div className="quote-loading-track" aria-hidden="true"><div style={{ width: `${loadingProgress}%` }} /></div></div>;
 
   return <div className="page dashboard-page">
     <header className="topbar"><div className="wordmark"><img src="/icons/intetance-logo-192.png" alt="" />Prepwise<span>.</span></div><span className="home-label">Home</span></header>
