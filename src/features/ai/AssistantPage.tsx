@@ -1,9 +1,27 @@
-import { Bot, LockKeyhole, Send, Sparkles } from 'lucide-react';
-import { useConnectivity } from '@/hooks/useConnectivity';
+import { useState } from 'react';
+import { Bot, Send, Sparkles } from 'lucide-react';
+
+const suggestions = ['Explain a difficult step', 'Give me a study plan'];
+
+function localAnswer(question: string) {
+  const text = question.toLowerCase();
+  if (text.includes('chem')) return 'For Chemistry, name the topic first, then write the equation or definition you remember. Check one step at a time and look for balanced atoms and charges.';
+  if (text.includes('math') || text.includes('equation') || text.includes('calculate')) return 'Break the problem into known values, the formula, and one small step at a time. Write the units beside each value before calculating.';
+  if (text.includes('study') || text.includes('plan')) return 'Try a focused 25-minute block: 15 minutes reviewing one topic, 8 minutes answering questions, then 2 minutes writing what to revisit.';
+  return 'I’m your offline study helper. Ask about Chemistry, Mathematics, a difficult step, or a revision plan and I’ll give you a focused hint.';
+}
 
 export function AssistantPage() {
-  const isOnline = useConnectivity();
-  const aiConfigured = Boolean(import.meta.env.VITE_AI_ENDPOINT);
-  const ready = isOnline && aiConfigured;
-  return <div className="page inner-page assistant-page"><header className="inner-header"><div><p className="eyebrow">Study support</p><h1>AI assistant</h1><p className="muted">Ask for a hint, not a shortcut.</p></div><span className="assistant-mark"><Bot size={22} /></span></header><section className="assistant-card"><div className="assistant-bubble"><Sparkles size={20} /><div><strong>Prepwise AI</strong><p>{!isOnline ? 'AI needs internet, but your exams and progress still work offline.' : ready ? 'Online assistant is ready for your questions.' : 'AI provider setup is coming next; your local study tools are ready now.'}</p></div></div><div className="suggestion-row"><button disabled={!ready}>Explain a difficult step</button><button disabled={!ready}>Give me a study plan</button></div><div className="assistant-input"><input placeholder={ready ? 'Ask about a question or topic…' : 'AI is not connected yet'} disabled={!ready} /><button disabled={!ready} aria-label="Send question"><Send size={18} /></button></div>{!ready && <p className="offline-callout"><LockKeyhole size={15} /> {!isOnline ? 'Offline mode keeps your local study tools available.' : 'No AI provider is connected in this local-first build.'}</p>}</section></div>;
+  const [question, setQuestion] = useState('');
+  const [reply, setReply] = useState('');
+
+  function submit(event: React.FormEvent) {
+    event.preventDefault();
+    const clean = question.trim();
+    if (!clean) return;
+    setReply(localAnswer(clean));
+    setQuestion('');
+  }
+
+  return <div className="page inner-page assistant-page"><header className="inner-header"><div><p className="eyebrow">Study support</p><h1>AI assistant</h1><p className="muted">Private, bundled, and available without internet.</p></div><span className="assistant-mark"><Bot size={22} /></span></header><section className="assistant-card"><div className="assistant-bubble"><Sparkles size={20} /><div><strong>Prepwise AI</strong><p>{reply || 'Ask for a hint, not a shortcut. Your question stays on this device.'}</p></div></div><div className="suggestion-row">{suggestions.map((suggestion) => <button key={suggestion} onClick={() => setQuestion(suggestion)}>{suggestion}</button>)}</div><form className="assistant-input" onSubmit={submit}><input value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask about a topic or study plan…" aria-label="Ask the offline study helper" /><button type="submit" aria-label="Send question"><Send size={18} /></button></form></section></div>;
 }
