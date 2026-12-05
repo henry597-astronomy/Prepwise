@@ -1,14 +1,44 @@
+import { useEffect, useState } from 'react';
+import { BookOpenCheck, Flame, Lightbulb, Target, Trophy } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Flame, Target } from 'lucide-react';
 import { db } from '@/db/schema';
+
+const quotes = [
+  ['Albert Einstein', 'The important thing is not to stop questioning.'],
+  ['Thomas Edison', 'Our greatest weakness lies in giving up. The most certain way to succeed is always to try just one more time.'],
+  ['Maya Angelou', 'You can’t use up creativity. The more you use, the more you have.'],
+  ['Nelson Mandela', 'It always seems impossible until it’s done.'],
+  ['Confucius', 'It does not matter how slowly you go as long as you do not stop.'],
+];
 
 export function DashboardPage() {
   const profile = useLiveQuery(() => db.profiles.get('local-demo'), [], undefined);
   const attempts = useLiveQuery(() => db.attempts.orderBy('updatedAt').reverse().limit(3).toArray(), [], []);
   const attemptRows = attempts ?? [];
   const displayName = String(profile?.displayName ?? 'Student');
+  const [activeWidget, setActiveWidget] = useState(0);
+  const [quote] = useState(() => quotes[Math.floor(Math.random() * quotes.length)]);
+  const [showQuote, setShowQuote] = useState(true);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowQuote(false), 2200);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setActiveWidget((value) => (value + 1) % 3), 5200);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const widgets = [
+    { icon: Target, label: 'Your focus', title: profile?.goal ?? 'Score 90%+ in the Matric Exam', detail: 'Small focused sessions turn into strong results.', tone: 'focus' },
+    { icon: BookOpenCheck, label: 'Practice next', title: attemptRows.length ? 'Keep building momentum' : 'Start your first practice session', detail: 'Choose a subject and work through one question at a time.', tone: 'practice' },
+    { icon: Lightbulb, label: 'Study tip', title: 'Recall before you reread', detail: 'Close your notes and write what you remember before checking the page.', tone: 'tip' },
+  ];
+  const WidgetIcon = widgets[activeWidget].icon;
 
   return <div className="page dashboard-page">
+    {showQuote && <div className="quote-splash" role="status"><div className="quote-splash-mark"><Trophy size={25} /></div><p className="eyebrow">Today’s thought</p><blockquote>“{quote[1]}”</blockquote><cite>— {quote[0]}</cite></div>}
     <header className="topbar"><div className="wordmark">Prepwise<span>.</span></div><span className="home-label">Home</span></header>
     <section className="home-hero" aria-label="Prepwise study space">
       <img src="/study-banner.jpg" alt="Prepwise study campus" />
@@ -20,7 +50,7 @@ export function DashboardPage() {
       <div className="welcome-copy"><p className="eyebrow">Welcome back,</p><h1>{displayName}!</h1><p className="muted">Keep going towards your goals <span className="spark">✦</span></p></div>
       <div className="streak-card"><Flame size={18} fill="currentColor" /><strong>{profile?.streak ?? 0}</strong><span>Day streak</span></div>
     </section>
-    <section className="goal-card"><div className="goal-icon"><Target size={30} /></div><div className="goal-content"><p className="eyebrow">Your goal</p><h2>{profile?.goal ?? 'Score 90%+ in the Matric Exam'}</h2></div></section>
-    <section className="revision-card"><div><p className="eyebrow">Study overview</p><h2>{attemptRows.length ? 'You are building momentum.' : 'Your study space is ready.'}</h2><p className="muted">Use Practice to answer questions and Library to browse subjects and exam years. Your progress is saved on this device.</p></div></section>
+    <section className={`daily-widget daily-widget-${widgets[activeWidget].tone}`} aria-live="polite"><div className="daily-widget-icon"><WidgetIcon size={31} /></div><div className="daily-widget-copy"><p className="eyebrow">{widgets[activeWidget].label}</p><h2>{widgets[activeWidget].title}</h2><p>{widgets[activeWidget].detail}</p></div><div className="daily-widget-dots" aria-label="Study widget slides">{widgets.map((widget, index) => <button key={widget.label} aria-label={`Show ${widget.label}`} className={index === activeWidget ? 'active' : ''} onClick={() => setActiveWidget(index)} />)}</div></section>
+    <section className="revision-card"><div><p className="eyebrow">Study overview</p><h2>{attemptRows.length ? 'You are building momentum.' : 'Your study space is ready.'}</h2><p className="muted">Use Practice to answer questions and Library to browse resources. Your progress is saved on this device.</p></div></section>
   </div>;
 }
