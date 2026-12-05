@@ -189,3 +189,6 @@ h1, h2, p { margin-top: 0; }
 
 /* Keep shell controls out of the cold-start quote loading page. */
 body:has(.quote-loading) .bottom-nav, body:has(.quote-loading) .floating-assistant { display: none !important; }
+
+/* Supplied Intetance app logo */
+.auth-brand { display: flex; align-items: center; gap: 10px; }.auth-brand img { width: 44px; height: 44px; object-fit: cover; border-radius: 12px; }.wordmark { display: inline-flex; align-items: center; gap: 7px; }.wordmark img { width: 29px; height: 29px; object-fit: cover; border-radius: 8px; }.quote-splash-logo { width: 112px; height: 112px; margin-bottom: 22px; object-fit: cover; border: 2px solid rgba(255,255,255,.3); border-radius: 27px; box-shadow: 0 15px 40px rgba(0,0,0,.32); }

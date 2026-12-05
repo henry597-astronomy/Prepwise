@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BookOpenCheck, Lightbulb, Target, Trophy } from 'lucide-react';
+import { BookOpenCheck, Lightbulb, Target } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/db/schema';
 
@@ -45,10 +45,10 @@ export function DashboardPage() {
   ];
   const WidgetIcon = widgets[activeWidget].icon;
 
-  if (showQuote) return <div className="quote-splash quote-loading" role="status" aria-busy="true"><div className="quote-splash-mark"><Trophy size={25} /></div><p className="eyebrow">Today’s thought</p><blockquote>“{quote[1]}”</blockquote><cite>— {quote[0]}</cite></div>;
+  if (showQuote) return <div className="quote-splash quote-loading" role="status" aria-busy="true"><img className="quote-splash-logo" src="/icons/intetance-logo-192.png" alt="Intetance Exam Preparation" /><p className="eyebrow">Today’s thought</p><blockquote>“{quote[1]}”</blockquote><cite>— {quote[0]}</cite></div>;
 
   return <div className="page dashboard-page">
-    <header className="topbar"><div className="wordmark">Prepwise<span>.</span></div><span className="home-label">Home</span></header>
+    <header className="topbar"><div className="wordmark"><img src="/icons/intetance-logo-192.png" alt="" />Prepwise<span>.</span></div><span className="home-label">Home</span></header>
     <section className="home-hero" aria-label="Prepwise study space">
       <img src="/study-banner.jpg" alt="Prepwise study campus" />
       <div className="home-hero-shade" />

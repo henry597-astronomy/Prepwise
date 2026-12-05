@@ -58,7 +58,7 @@ export function AuthPage({ onAuthenticated }: { onAuthenticated: () => void }) {
 
   return <main className="auth-shell">
     <section className="auth-card">
-      <div className="auth-brand">Prepwise<span>.</span></div>
+      <div className="auth-brand"><img src="/icons/intetance-logo-192.png" alt="Intetance Exam Preparation" /><span>Prepwise.</span></div>
       <div className="auth-icon"><ShieldCheck size={25} /></div>
       <p className="eyebrow">Private on this device</p>
       <h1>{mode === 'register' ? 'Start your study space' : 'Welcome back'}</h1>

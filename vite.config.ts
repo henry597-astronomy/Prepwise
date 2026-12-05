@@ -9,7 +9,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      includeAssets: ['icons/prepwise-mark.svg', 'icons/prepwise-192.png', 'icons/prepwise-512.png'],
+      includeAssets: ['icons/intetance-logo.png', 'icons/intetance-logo-192.png', 'icons/intetance-logo-512.png'],
       manifest: {
         name: 'Prepwise MatricMaster',
         short_name: 'Prepwise',
@@ -20,9 +20,8 @@ export default defineConfig({
         start_url: './',
         scope: './',
         icons: [
-          { src: './icons/prepwise-mark.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
-          { src: './icons/prepwise-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: './icons/prepwise-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+          { src: './icons/intetance-logo-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: './icons/intetance-logo-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
         ],
       },
       workbox: {
