@@ -27,7 +27,7 @@ export function DashboardPage() {
   });
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setShowQuote(false), 2200);
+    const timer = window.setTimeout(() => setShowQuote(false), 10000);
     return () => window.clearTimeout(timer);
   }, []);
 
