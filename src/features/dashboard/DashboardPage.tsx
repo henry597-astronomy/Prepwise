@@ -12,6 +12,7 @@ const quotes = [
 ];
 
 let quoteShownThisAppSession = false;
+const QUOTE_SPLASH_DURATION_MS = 16_000;
 
 export function DashboardPage() {
   const profile = useLiveQuery(() => db.profiles.get('local-demo'), [], undefined);
@@ -27,9 +28,10 @@ export function DashboardPage() {
   });
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setShowQuote(false), 16000);
+    if (!showQuote) return;
+    const timer = window.setTimeout(() => setShowQuote(false), QUOTE_SPLASH_DURATION_MS);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [showQuote]);
 
   useEffect(() => {
     const timer = window.setInterval(() => setActiveWidget((value) => (value + 1) % 3), 5200);

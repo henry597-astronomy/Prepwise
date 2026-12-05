@@ -183,3 +183,6 @@ h1, h2, p { margin-top: 0; }
 .quote-splash { animation-delay: 9.5s; animation-duration: .5s; }
 
 .quote-splash { animation-delay: 15.5s; animation-duration: .5s; }
+
+/* The quote splash is timed by React for exactly 16 seconds on cold startup. */
+.quote-splash { animation: none; }
