@@ -45,8 +45,9 @@ export function DashboardPage() {
   ];
   const WidgetIcon = widgets[activeWidget].icon;
 
+  if (showQuote) return <div className="quote-splash quote-loading" role="status" aria-busy="true"><div className="quote-splash-mark"><Trophy size={25} /></div><p className="eyebrow">Today’s thought</p><blockquote>“{quote[1]}”</blockquote><cite>— {quote[0]}</cite></div>;
+
   return <div className="page dashboard-page">
-    {showQuote && <div className="quote-splash" role="status"><div className="quote-splash-mark"><Trophy size={25} /></div><p className="eyebrow">Today’s thought</p><blockquote>“{quote[1]}”</blockquote><cite>— {quote[0]}</cite></div>}
     <header className="topbar"><div className="wordmark">Prepwise<span>.</span></div><span className="home-label">Home</span></header>
     <section className="home-hero" aria-label="Prepwise study space">
       <img src="/study-banner.jpg" alt="Prepwise study campus" />
