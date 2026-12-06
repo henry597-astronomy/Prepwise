@@ -206,3 +206,189 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 /* Professor-pet floating assistant */
 .floating-assistant.professor-pet { display: block; width: 82px; height: 92px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; cursor: grab; filter: drop-shadow(0 12px 12px rgba(0,0,0,.32)); transition: transform .2s ease, filter .2s ease; }.floating-assistant.professor-pet::before { position: absolute; right: 9px; bottom: 8px; left: 9px; height: 54px; content: ''; border-radius: 50%; background: radial-gradient(circle, rgba(31,107,255,.72), rgba(9,35,135,.16) 68%, transparent 72%); filter: blur(7px); z-index: -1; }.floating-assistant.professor-pet img { position: relative; z-index: 1; display: block; width: 82px; height: 82px; object-fit: contain; }.floating-assistant.professor-pet:hover { transform: translateY(-4px) scale(1.05); filter: drop-shadow(0 16px 16px rgba(0,0,0,.38)); }.floating-assistant.professor-pet:active { cursor: grabbing; transform: scale(.97); }.floating-assistant.professor-pet:focus-visible { outline: 3px solid #ffd51c; outline-offset: 3px; border-radius: 50%; }
 @media (max-width: 600px) { .floating-assistant.professor-pet { right: 7px; width: 74px; height: 84px; }.floating-assistant.professor-pet img { width: 74px; height: 74px; } }
+
+
+/* A complete light theme: calm paper surfaces with deliberately contrasting
+   photographic and subject-color banners, never white text on white cards. */
+[data-theme='light'] {
+  color-scheme: light;
+  --navy: #f6f7fb;
+  --navy-soft: #ffffff;
+  --panel: #ffffff;
+  --panel-raised: #f0f2f9;
+  --line: rgba(32, 43, 77, .12);
+  --text: #202744;
+  --muted: #68728c;
+  --purple: #6944db;
+  --purple-bright: #6540d5;
+  --mint: #087f63;
+  --ember: #b9571a;
+}
+[data-theme='light'] body,
+[data-theme='light'] .app-frame { color: var(--text); }
+[data-theme='light'] .app-frame {
+  background: radial-gradient(circle at 50% -18%, rgba(111, 74, 232, .08), transparent 34rem), var(--navy);
+}
+[data-theme='light'] .app-glow { opacity: .14; }
+[data-theme='light'] .status-strip {
+  color: #53607a;
+  border-color: rgba(32, 43, 77, .12);
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 5px 18px rgba(30, 41, 70, .08);
+}
+[data-theme='light'] .icon-button { color: var(--text); }
+[data-theme='light'] .icon-button:hover,
+[data-theme='light'] .icon-button.subtle { background: rgba(32,43,77,.05); }
+[data-theme='light'] .eyebrow { color: #69738d; }
+[data-theme='light'] .streak-card {
+  color: #ad5419;
+  border-color: rgba(32,43,77,.1);
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(30,41,70,.06);
+}
+[data-theme='light'] .streak-card strong { color: var(--text); }
+[data-theme='light'] .streak-card span { color: var(--muted); }
+[data-theme='light'] .quick-card,
+[data-theme='light'] .subject-choice-list .subject-choice-card,
+[data-theme='light'] .exam-card,
+[data-theme='light'] .question-card,
+[data-theme='light'] .profile-panel,
+[data-theme='light'] .assistant-card,
+[data-theme='light'] .revision-card,
+[data-theme='light'] .library-summary > div,
+[data-theme='light'] .empty-state,
+[data-theme='light'] .profile-drawer,
+[data-theme='light'] .auth-card {
+  color: var(--text);
+  border-color: var(--line);
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(30,41,70,.045);
+}
+[data-theme='light'] .quick-card:hover,
+[data-theme='light'] .subject-choice-list .subject-choice-card:hover { background: #f8f7ff; }
+[data-theme='light'] .quick-card strong,
+[data-theme='light'] .question-card h2,
+[data-theme='light'] .exam-card h2,
+[data-theme='light'] .section-heading h2,
+[data-theme='light'] .inner-header h1,
+[data-theme='light'] .practice-header h1,
+[data-theme='light'] .profile-hero h1,
+[data-theme='light'] .profile-hero h2,
+[data-theme='light'] .revision-card h2,
+[data-theme='light'] .profile-panel .panel-heading strong,
+[data-theme='light'] .drawer-header h1 { color: var(--text); }
+[data-theme='light'] .muted,
+[data-theme='light'] .profile-hero > span,
+[data-theme='light'] .profile-panel .panel-heading p,
+[data-theme='light'] .revision-card .muted,
+[data-theme='light'] .exam-card p,
+[data-theme='light'] .exam-card-footer,
+[data-theme='light'] .package-label,
+[data-theme='light'] .save-note,
+[data-theme='light'] .home-label { color: var(--muted); }
+[data-theme='light'] .home-hero {
+  border-color: rgba(32,43,77,.12);
+  box-shadow: 0 18px 38px rgba(30,41,70,.14);
+}
+[data-theme='light'] .home-hero-shade {
+  background: linear-gradient(180deg, rgba(6,12,34,.12) 0%, rgba(6,12,34,.22) 44%, rgba(6,12,34,.76) 100%);
+}
+[data-theme='light'] .home-hero-copy .eyebrow { color: #ffe34b; }
+[data-theme='light'] .home-hero-copy h2 { color: #fff; }
+[data-theme='light'] .home-hero-copy p:last-child { color: rgba(255,255,255,.9); }
+[data-theme='light'] .home-hero-welcome {
+  border-color: rgba(255,255,255,.36);
+  background: rgba(7,18,55,.76);
+}
+[data-theme='light'] .home-hero-welcome .eyebrow { color: rgba(255,255,255,.82); }
+[data-theme='light'] .home-hero-welcome h1 { color: #fff; }
+[data-theme='light'] .home-hero-welcome .welcome-copy p:last-child { color: rgba(255,255,255,.88); }
+[data-theme='light'] .exam-card-banner,
+[data-theme='light'] .subject-choice-list .subject-choice-card,
+[data-theme='light'] .practice-category-card,
+[data-theme='light'] .practice-exam-row,
+[data-theme='light'] .resource-highlight,
+[data-theme='light'] .resource-card,
+[data-theme='light'] .daily-widget { color: #fff; }
+[data-theme='light'] .exam-card-banner strong,
+[data-theme='light'] .exam-card-banner small,
+[data-theme='light'] .exam-banner-mark,
+[data-theme='light'] .subject-choice-list .subject-choice-card strong,
+[data-theme='light'] .subject-choice-list .subject-choice-card small,
+[data-theme='light'] .practice-category-card strong,
+[data-theme='light'] .practice-category-card small,
+[data-theme='light'] .practice-category-cta,
+[data-theme='light'] .practice-exam-row strong,
+[data-theme='light'] .practice-exam-row small,
+[data-theme='light'] .resource-highlight h2,
+[data-theme='light'] .resource-highlight .eyebrow,
+[data-theme='light'] .resource-highlight .muted,
+[data-theme='light'] .resource-card h2,
+[data-theme='light'] .resource-card p,
+[data-theme='light'] .resource-type,
+[data-theme='light'] .resource-card-footer,
+[data-theme='light'] .daily-widget h2,
+[data-theme='light'] .daily-widget p,
+[data-theme='light'] .daily-widget .eyebrow { color: inherit; }
+[data-theme='light'] .practice-category-card,
+[data-theme='light'] .practice-exam-row,
+[data-theme='light'] .resource-card { color: #fff; }
+[data-theme='light'] .answer-option {
+  color: var(--text);
+  border-color: rgba(32,43,77,.12);
+  background: #f7f8fc;
+}
+[data-theme='light'] .answer-option:hover,
+[data-theme='light'] .answer-option.selected { background: #f0ecff; }
+[data-theme='light'] .answer-option.correct { color: #075d49; background: #e9f8f2; }
+[data-theme='light'] .answer-option.incorrect { color: #9b3524; background: #fff0eb; }
+[data-theme='light'] .select-control,
+[data-theme='light'] .auth-input {
+  color: var(--text);
+  border-color: rgba(32,43,77,.16);
+  background: #fff;
+}
+[data-theme='light'] .field-label,
+[data-theme='light'] .auth-label { color: #58637e; }
+[data-theme='light'] .auth-input input { color: var(--text); }
+[data-theme='light'] .assistant-bubble { color: #49388a; background: #f1edff; }
+[data-theme='light'] .assistant-bubble strong { color: #30255b; }
+[data-theme='light'] .assistant-bubble p { color: #665b8e; }
+[data-theme='light'] .assistant-input,
+[data-theme='light'] .floating-assistant-input { background: #f7f8fc; }
+[data-theme='light'] .assistant-input input,
+[data-theme='light'] .floating-assistant-input input { color: var(--text); }
+[data-theme='light'] .suggestion-row button,
+[data-theme='light'] .floating-suggestions button {
+  color: #58637e;
+  border-color: var(--line);
+  background: #f7f8fc;
+}
+[data-theme='light'] .bookmark-button { color: #606b85; background: #f7f8fc; }
+[data-theme='light'] .bottom-nav {
+  border-color: rgba(32,43,77,.12);
+  background: rgba(255,255,255,.95);
+  box-shadow: 0 -7px 24px rgba(30,41,70,.06);
+}
+[data-theme='light'] .bottom-nav .bottom-nav-item { color: #68728c; }
+[data-theme='light'] .bottom-nav .bottom-nav-item.active {
+  color: #5f3acb;
+  background: rgba(105,68,219,.09);
+}
+[data-theme='light'] .theme-toggle { background: #f0f2f8; }
+[data-theme='light'] .theme-option.active { color: #4f31b1; background: #e8e1ff; }
+[data-theme='light'] .profile-action { color: #404b66; }
+[data-theme='light'] .profile-logout { color: #b33e32; }
+[data-theme='light'] .back-link,
+[data-theme='light'] .section-heading a { color: #5f3acb; }
+[data-theme='light'] .exam-card h2 span { color: #79839b; }
+[data-theme='light'] .practice-progress span,
+[data-theme='light'] .library-summary span { color: var(--muted); }
+[data-theme='light'] .floating-assistant.expanded {
+  border-color: rgba(105,68,219,.2);
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(30,41,70,.2);
+}
+[data-theme='light'] .assistant-close:hover { background: rgba(32,43,77,.06); }
+[data-theme='light'] .floating-reply { color: #554a78; background: #f4f0ff; }
+[data-theme='light'] .quote-loading-status { color: rgba(255,255,255,.78); }
