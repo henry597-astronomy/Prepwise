@@ -594,9 +594,10 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
   --assistant-chat-surface: rgba(255,255,255,.09);
   --assistant-chat-line: rgba(255,255,255,.18);
   border: 5px solid transparent;
-  background: linear-gradient(125deg, #403456 0%, #594777 25%, #3c5680 50%, #347b80 74%, #4a6d67 100%) padding-box, linear-gradient(90deg, #ff1028 0%, #ffdf00 25%, #16f044 50%, #087bff 75%, #ff1028 100%) border-box;
-  background-size: 280% 280%, 300% 300%;
-  animation: assistant-gradient-drift 16s ease-in-out infinite;
+  background: linear-gradient(125deg, #403456 0%, #594777 25%, #3c5680 50%, #347b80 74%, #4a6d67 100%) padding-box, conic-gradient(from var(--assistant-rainbow-angle), #ff1028 0deg 90deg, #ffdf00 90deg 180deg, #16f044 180deg 270deg, #087bff 270deg 360deg) border-box;
+  background-size: 280% 280%, 100% 100%;
+  background-origin: padding-box, border-box;
+  animation: assistant-gradient-drift 16s ease-in-out infinite, assistant-rainbow-rotate 8s linear infinite;
   box-shadow: 0 20px 52px rgba(25,30,55,.3), 0 0 10px rgba(255,16,40,1), 0 0 22px rgba(255,223,0,1), 0 0 36px rgba(22,240,68,1), 0 0 50px rgba(8,123,255,1);
 }
 .floating-assistant.expanded .floating-assistant-heading { border-bottom-color: var(--assistant-chat-line); }
@@ -618,14 +619,23 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
   --assistant-chat-surface: rgba(255,255,255,.58);
   --assistant-chat-line: rgba(83,72,124,.16);
   border-color: transparent;
-  background: linear-gradient(125deg, #e4d3ff 0%, #d2d9ff 25%, #c8e6ff 50%, #c7efdf 74%, #f1d6ec 100%) padding-box, linear-gradient(90deg, #ff1028 0%, #ffdf00 25%, #16f044 50%, #087bff 75%, #ff1028 100%) border-box;
-  background-size: 280% 280%, 300% 300%;
+  background: linear-gradient(125deg, #e4d3ff 0%, #d2d9ff 25%, #c8e6ff 50%, #c7efdf 74%, #f1d6ec 100%) padding-box, conic-gradient(from var(--assistant-rainbow-angle), #ff1028 0deg 90deg, #ffdf00 90deg 180deg, #16f044 180deg 270deg, #087bff 270deg 360deg) border-box;
+  background-size: 280% 280%, 100% 100%;
+  background-origin: padding-box, border-box;
   box-shadow: 0 20px 52px rgba(51,55,91,.18), 0 0 10px rgba(255,16,40,1), 0 0 22px rgba(255,223,0,1), 0 0 36px rgba(22,240,68,1), 0 0 50px rgba(8,123,255,1);
 }
 [data-theme='light'] .floating-assistant.expanded .assistant-orb { color: #fff; border-color: rgba(255,255,255,.5); }
 @keyframes assistant-gradient-drift {
   0%, 100% { background-position: 0% 45%; }
   50% { background-position: 100% 55%; }
+}
+@property --assistant-rainbow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes assistant-rainbow-rotate {
+  to { --assistant-rainbow-angle: 360deg; }
 }
 @media (prefers-reduced-motion: reduce) {
   .floating-assistant.expanded { animation: none; background-position: 50% 50%; }
