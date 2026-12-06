@@ -98,7 +98,7 @@ h1, h2, p { margin-top: 0; }
 .subject-choice-card { display: flex; align-items: center; gap: 13px; width: 100%; padding: 15px; color: var(--text); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; background: linear-gradient(145deg, rgba(26, 35, 69, .95), rgba(15, 21, 43, .95)); text-align: left; transition: .2s ease; }
 .subject-choice-card:hover { transform: translateY(-2px); border-color: rgba(142, 98, 255, .55); background: #202951; }
 .subject-choice-card > span:not(.icon-badge) { display: flex; flex: 1; flex-direction: column; gap: 4px; }.subject-choice-card strong { font-size: 14px; }.subject-choice-card small { color: var(--muted); font-size: 11px; }
-.back-link { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 16px; padding: 0; color: #b49cff; border: 0; background: transparent; font-size: 12px; font-weight: 700; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 16px; padding: 0; color: #b49cff; border: 0; background: transparent; font-size: 12px; font-weight: 700; }.practice-top-back { margin-top: 22px; margin-bottom: -8px; }
 .empty-state { padding: 26px 20px; border: 1px dashed rgba(255,255,255,.16); border-radius: 18px; background: rgba(20, 28, 56, .55); }.empty-state h1, .empty-state h2 { margin: 5px 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 21px; }.empty-state p:last-child { margin-bottom: 0; }
 .library-summary { display: grid; grid-template-columns: repeat(2, 1fr) auto; gap: 9px; margin-bottom: 16px; }
 .library-summary > div { display: flex; flex-direction: column; gap: 3px; padding: 14px; border: 1px solid var(--line); border-radius: 15px; background: rgba(19, 26, 51, .72); }

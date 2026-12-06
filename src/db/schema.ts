@@ -166,6 +166,8 @@ export async function seedDemoData() {
   if ((await db.questions.count()) === 0) await db.questions.bulkAdd(demoQuestions);
   const physicsSubject = demoSubjects.find((subject) => subject.id === 'physics');
   if (physicsSubject) await db.subjects.put(physicsSubject);
+  await db.questions.where('examId').equals('physics-2018-combined').delete();
+  await db.exams.delete('physics-2018-combined');
   for (const [examId, packageData] of Object.entries(physics2018Packages)) {
     await db.exams.put({ id: examId, subjectId: 'physics', title: packageData.title, year: packageData.year, questionCount: packageData.questions.length, durationMinutes: packageData.durationMinutes, packageVersion: '2018.1', downloaded: true, updatedAt: Date.now() });
     await db.questions.bulkPut(packageData.questions.map((question, index) => ({ id: `${examId}-q-${question.sourceNumber}`, examId, order: index + 1, prompt: question.prompt, options: question.options, answerIndex: null, explanation: '' })));
