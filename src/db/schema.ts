@@ -45,6 +45,7 @@ export interface Question {
   options: string[];
   answerIndex: number | null;
   explanation: string;
+  figure?: string;
 }
 
 export interface Attempt {
@@ -170,7 +171,7 @@ export async function seedDemoData() {
   await db.exams.delete('physics-2018-combined');
   for (const [examId, packageData] of Object.entries(physics2018Packages)) {
     await db.exams.put({ id: examId, subjectId: 'physics', title: packageData.title, year: packageData.year, questionCount: packageData.questions.length, durationMinutes: packageData.durationMinutes, packageVersion: '2018.1', downloaded: true, updatedAt: Date.now() });
-    await db.questions.bulkPut(packageData.questions.map((question, index) => ({ id: `${examId}-q-${question.sourceNumber}`, examId, order: index + 1, prompt: question.prompt, options: question.options, answerIndex: null, explanation: '' })));
+    await db.questions.bulkPut(packageData.questions.map((question, index) => ({ id: `${examId}-q-${question.sourceNumber}`, examId, order: index + 1, prompt: question.prompt, options: question.options, answerIndex: null, explanation: '', figure: question.figure })));
   }
   if ((await db.downloads.count()) === 0) {
     await db.downloads.bulkAdd([

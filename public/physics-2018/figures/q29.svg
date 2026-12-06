@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-labelledby="title desc">
+<title>q29</title><desc>Physics exam figure for question 29</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172033" stroke="#172033" stroke-width="2"><ellipse cx="400" cy="180" rx="270" ry="125" fill="#f7f3ff" stroke="#6b4bb8"/>
+<circle cx="260" cy="180" r="7" fill="#172033"/><text x="240" y="160" stroke="none">Sun</text>
+<path d="M260 180 L170 110 A270 125 0 0 1 210 70 Z" fill="#8d55ff" opacity=".22"/>
+<path d="M260 180 L440 55 A270 125 0 0 1 510 70 Z" fill="#8d55ff" opacity=".22"/>
+<path d="M260 180 L640 185 A270 125 0 0 1 620 225 Z" fill="#8d55ff" opacity=".22"/>
+<text x="185" y="98" stroke="none">A₁</text><text x="465" y="78" stroke="none">A₂</text><text x="600" y="220" stroke="none">A₃</text>
+<circle cx="170" cy="110" r="5"/><text x="150" y="100" stroke="none">A</text><circle cx="210" cy="70" r="5"/><text x="215" y="58" stroke="none">B</text><circle cx="440" cy="55" r="5"/><text x="435" y="40" stroke="none">C</text><circle cx="510" cy="70" r="5"/><text x="515" y="58" stroke="none">D</text><circle cx="640" cy="185" r="5"/><text x="650" y="185" stroke="none">E</text><circle cx="620" cy="225" r="5"/><text x="635" y="245" stroke="none">F</text></g></svg>
