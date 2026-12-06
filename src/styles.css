@@ -594,7 +594,9 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
   --assistant-chat-surface: rgba(255,255,255,.09);
   --assistant-chat-line: rgba(255,255,255,.18);
   border-color: var(--assistant-chat-line);
-  background: linear-gradient(135deg, #39354d 0%, #354052 54%, #344951 100%);
+  background: linear-gradient(125deg, #39354d 0%, #48415e 28%, #354052 55%, #344951 78%, #45425a 100%);
+  background-size: 280% 280%;
+  animation: assistant-gradient-drift 16s ease-in-out infinite;
   box-shadow: 0 20px 52px rgba(25,30,55,.3);
 }
 .floating-assistant.expanded .floating-assistant-heading { border-bottom-color: var(--assistant-chat-line); }
@@ -616,7 +618,15 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
   --assistant-chat-surface: rgba(255,255,255,.58);
   --assistant-chat-line: rgba(83,72,124,.16);
   border-color: var(--assistant-chat-line);
-  background: linear-gradient(135deg, #f2eaff 0%, #eaf0ff 55%, #e7f4f2 100%);
+  background: linear-gradient(125deg, #f2eaff 0%, #e7eaff 26%, #e5f2ff 52%, #e3f4f0 76%, #f5eaf4 100%);
+  background-size: 280% 280%;
   box-shadow: 0 20px 52px rgba(51,55,91,.18);
 }
 [data-theme='light'] .floating-assistant.expanded .assistant-orb { color: #fff; border-color: rgba(255,255,255,.5); }
+@keyframes assistant-gradient-drift {
+  0%, 100% { background-position: 0% 45%; }
+  50% { background-position: 100% 55%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-assistant.expanded { animation: none; background-position: 50% 50%; }
+}
