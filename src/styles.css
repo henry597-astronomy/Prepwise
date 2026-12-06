@@ -593,11 +593,11 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
   --assistant-chat-muted: rgba(245,243,255,.76);
   --assistant-chat-surface: rgba(255,255,255,.09);
   --assistant-chat-line: rgba(255,255,255,.18);
-  border-color: var(--assistant-chat-line);
-  background: linear-gradient(125deg, #403456 0%, #594777 25%, #3c5680 50%, #347b80 74%, #4a6d67 100%);
-  background-size: 280% 280%;
+  border: 5px solid transparent;
+  background: linear-gradient(125deg, #403456 0%, #594777 25%, #3c5680 50%, #347b80 74%, #4a6d67 100%) padding-box, linear-gradient(90deg, #ff1028 0%, #ffdf00 25%, #16f044 50%, #087bff 75%, #ff1028 100%) border-box;
+  background-size: 280% 280%, 300% 300%;
   animation: assistant-gradient-drift 16s ease-in-out infinite;
-  box-shadow: 0 20px 52px rgba(25,30,55,.3), 0 0 18px rgba(155,128,255,.23), 0 0 34px rgba(70,207,203,.13), inset 0 1px 0 rgba(255,255,255,.16);
+  box-shadow: 0 20px 52px rgba(25,30,55,.3), 0 0 10px rgba(255,16,40,1), 0 0 22px rgba(255,223,0,1), 0 0 36px rgba(22,240,68,1), 0 0 50px rgba(8,123,255,1);
 }
 .floating-assistant.expanded .floating-assistant-heading { border-bottom-color: var(--assistant-chat-line); }
 .floating-assistant.expanded .floating-assistant-heading strong,
@@ -617,10 +617,10 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
   --assistant-chat-muted: #69647e;
   --assistant-chat-surface: rgba(255,255,255,.58);
   --assistant-chat-line: rgba(83,72,124,.16);
-  border-color: var(--assistant-chat-line);
-  background: linear-gradient(125deg, #e4d3ff 0%, #d2d9ff 25%, #c8e6ff 50%, #c7efdf 74%, #f1d6ec 100%);
-  background-size: 280% 280%;
-  box-shadow: 0 20px 52px rgba(51,55,91,.18), 0 0 18px rgba(141,102,233,.2), 0 0 34px rgba(66,169,223,.15), inset 0 1px 0 rgba(255,255,255,.66);
+  border-color: transparent;
+  background: linear-gradient(125deg, #e4d3ff 0%, #d2d9ff 25%, #c8e6ff 50%, #c7efdf 74%, #f1d6ec 100%) padding-box, linear-gradient(90deg, #ff1028 0%, #ffdf00 25%, #16f044 50%, #087bff 75%, #ff1028 100%) border-box;
+  background-size: 280% 280%, 300% 300%;
+  box-shadow: 0 20px 52px rgba(51,55,91,.18), 0 0 10px rgba(255,16,40,1), 0 0 22px rgba(255,223,0,1), 0 0 36px rgba(22,240,68,1), 0 0 50px rgba(8,123,255,1);
 }
 [data-theme='light'] .floating-assistant.expanded .assistant-orb { color: #fff; border-color: rgba(255,255,255,.5); }
 @keyframes assistant-gradient-drift {
