@@ -1,5 +1,16 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { Send, Sparkles, X } from 'lucide-react';
+
+type PetPosition = { left: number; top: number };
+type DragState = PetPosition & {
+  startX: number;
+  startY: number;
+  startLeft: number;
+  startTop: number;
+  width: number;
+  height: number;
+  moved: boolean;
+};
 
 const starterPrompts = ['Explain this topic', 'Give me a study tip', 'Help me revise'];
 
@@ -21,34 +32,87 @@ async function askOnline(question: string) {
 
 export function FloatingAssistant() {
   const [expanded, setExpanded] = useState(false);
-  const [bottom, setBottom] = useState(92);
+  const [position, setPosition] = useState<PetPosition | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
   const [question, setQuestion] = useState('');
   const [reply, setReply] = useState('');
   const [isThinking, setIsThinking] = useState(false);
   const [usingOfflineFallback, setUsingOfflineFallback] = useState(false);
-  const dragRef = useRef<{ startY: number; startBottom: number; moved: boolean } | null>(null);
+  const dragRef = useRef<DragState | null>(null);
 
   useEffect(() => {
-    function stopDrag() { dragRef.current = null; }
     function move(event: PointerEvent) {
       const drag = dragRef.current;
       if (!drag || expanded) return;
-      const next = Math.max(82, Math.min(window.innerHeight - 92, drag.startBottom + drag.startY - event.clientY));
-      if (Math.abs(event.clientY - drag.startY) > 5) drag.moved = true;
-      setBottom(next);
+
+      const deltaX = event.clientX - drag.startX;
+      const deltaY = event.clientY - drag.startY;
+      if (!drag.moved && Math.hypot(deltaX, deltaY) <= 5) return;
+      drag.moved = true;
+
+      const margin = 8;
+      const maxLeft = Math.max(margin, window.innerWidth - drag.width - margin);
+      const maxTop = Math.max(margin, window.innerHeight - drag.height - margin);
+      drag.left = Math.max(margin, Math.min(maxLeft, drag.startLeft + deltaX));
+      drag.top = Math.max(margin, Math.min(maxTop, drag.startTop + deltaY));
+      setPosition({ left: drag.left, top: drag.top });
     }
+
+    function keepPetVisible() {
+      setPosition((current) => {
+        if (!current) return current;
+        const pet = document.querySelector('.floating-assistant.professor-pet');
+        const width = pet?.getBoundingClientRect().width ?? 82;
+        const height = pet?.getBoundingClientRect().height ?? 92;
+        const margin = 8;
+        return {
+          left: Math.max(margin, Math.min(window.innerWidth - width - margin, current.left)),
+          top: Math.max(margin, Math.min(window.innerHeight - height - margin, current.top)),
+        };
+      });
+    }
+
     window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', stopDrag);
-    return () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', stopDrag); };
+    window.addEventListener('resize', keepPetVisible);
+    return () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('resize', keepPetVisible);
+    };
   }, [expanded]);
 
-  function beginDrag(event: React.PointerEvent<HTMLButtonElement>) {
-    dragRef.current = { startY: event.clientY, startBottom: bottom, moved: false };
+  function beginDrag(event: ReactPointerEvent<HTMLButtonElement>) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    dragRef.current = {
+      startX: event.clientX,
+      startY: event.clientY,
+      startLeft: bounds.left,
+      startTop: bounds.top,
+      left: bounds.left,
+      top: bounds.top,
+      width: bounds.width,
+      height: bounds.height,
+      moved: false,
+    };
+    setIsDragging(true);
     event.currentTarget.setPointerCapture?.(event.pointerId);
   }
 
-  function openFromTouch() {
-    if (!dragRef.current?.moved) setExpanded(true);
+  function finishDrag() {
+    const drag = dragRef.current;
+    if (!drag) return;
+    dragRef.current = null;
+    setIsDragging(false);
+
+    if (!drag.moved) {
+      setExpanded(true);
+      return;
+    }
+
+    const margin = 8;
+    const maxLeft = Math.max(margin, window.innerWidth - drag.width - margin);
+    const left = drag.left + drag.width / 2 < window.innerWidth / 2 ? margin : maxLeft;
+    const top = Math.max(margin, Math.min(window.innerHeight - drag.height - margin, drag.top));
+    setPosition({ left, top });
   }
 
   async function submit(event?: FormEvent) {
@@ -75,5 +139,16 @@ export function FloatingAssistant() {
     <form className="floating-assistant-input" onSubmit={submit}><input value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Type your question…" aria-label="Type your question" disabled={isThinking} /><button type="submit" aria-label="Send question" disabled={isThinking}><Send size={17} /></button></form>
   </section>;
 
-  return <button className="floating-assistant collapsed professor-pet" style={{ bottom }} onPointerDown={beginDrag} onPointerUp={openFromTouch} aria-label="Open Prepwise AI professor assistant"><img src="/icons/assistant-professor-cat.png" alt="Professor cat AI assistant" /></button>;
+  const petStyle = position
+    ? { left: position.left, top: position.top, right: 'auto' as const, bottom: 'auto' as const }
+    : { bottom: 92 };
+
+  return <button
+    className={`floating-assistant collapsed professor-pet${isDragging ? ' dragging' : ''}`}
+    style={petStyle}
+    onPointerDown={beginDrag}
+    onPointerUp={finishDrag}
+    onPointerCancel={finishDrag}
+    aria-label="Open Prepwise AI professor assistant"
+  ><img src="/icons/assistant-professor-cat.png" alt="Professor cat AI assistant" /></button>;
 }
