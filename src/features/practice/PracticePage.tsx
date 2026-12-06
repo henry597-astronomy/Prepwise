@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock3, RotateCcw, Save, Star } from 'lucide-react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { completeAttempt, createAttempt, db, toggleBookmark, type Exam, type Question, type Subject } from '@/db/schema';
 import { answerQuestion, loadPracticeQuestions } from './practice-data';
 import { IconBadge } from '@/components/IconBadge';
@@ -23,6 +23,7 @@ function PracticeChooser({ subjects, exams, onChoose }: { subjects: Subject[]; e
 }
 
 export function PracticePage() {
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const subjects = useLiveQuery(() => db.subjects.toArray(), [], []) ?? [];
   const exams = useLiveQuery(() => db.exams.toArray(), [], []) ?? [];
@@ -67,7 +68,7 @@ export function PracticePage() {
   if (finished) return <div className="page inner-page practice-result"><div className="result-icon"><CheckCircle2 size={42} /></div><p className="eyebrow">Practice complete</p><h1>{score} / {questions.length}</h1><p className="muted">Your result was saved locally. {secondsLeft === 0 ? 'The timer reached zero.' : 'Nice work.'}</p><div className="result-actions"><button className="primary-button" onClick={restart}><RotateCcw size={17} /> Try again</button><button className="secondary-button"><Save size={17} /> Review later</button></div></div>;
 
   return <div className="page inner-page practice-page">
-    <Link to="/practice" className="back-link practice-top-back"><ArrowLeft size={16} /> Back to exam page</Link>
+    <button type="button" className="back-link practice-top-back practice-history-back" aria-label="Go back" title="Go back" onClick={() => navigate(-1)}><ArrowLeft size={18} /></button>
     <header className="practice-header"><div><p className="eyebrow">{selectedSubject?.name} · {selectedExam.year}</p><h1>Practice test</h1></div><span className={`timer-pill ${secondsLeft < 60 ? 'timer-warning' : ''}`}><Clock3 size={15} /> {formatTime(secondsLeft)}</span></header>
     <div className="practice-progress"><div className="progress-track"><div className="progress-fill" style={{ width: `${progress}%` }} /></div><span>{Math.min(currentIndex + (submitted ? 1 : 0), questions.length)} of {questions.length}</span></div>
     {current && <article className="question-card"><div className="question-meta"><span>Question {current.order}</span><button className={`bookmark-button ${bookmarked ? 'bookmarked' : ''}`} aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark question'} onClick={() => void toggleBookmark('local-demo', current.id)}><Star size={18} fill={bookmarked ? 'currentColor' : 'none'} /></button></div><h2>{current.prompt}</h2>{current.figure && <img className="question-figure" src={current.figure} alt={`Figure for question ${current.order}`} /> }<div className="answer-list">{current.options.map((option, index) => <button key={option} className={`answer-option ${selected === index ? 'selected' : ''} ${submitted && current.answerIndex !== null && index === current.answerIndex ? 'correct' : ''} ${submitted && current.answerIndex !== null && selected === index && index !== current.answerIndex ? 'incorrect' : ''}`} onClick={() => setSelected(index)} disabled={submitted}><span className="option-letter">{String.fromCharCode(65 + index)}</span>{option}{submitted && current.answerIndex !== null && index === current.answerIndex && <CheckCircle2 size={18} />}</button>)}</div>{submitted && current.answerIndex !== null && <div className={`explanation ${selected === current.answerIndex ? 'correct' : 'incorrect'}`}><strong>{selected === current.answerIndex ? 'Correct answer' : 'Review this one'}</strong><p>{current.explanation}</p></div>}</article>}
