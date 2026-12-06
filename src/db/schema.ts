@@ -168,7 +168,7 @@ export async function seedDemoData() {
   if (physicsSubject) await db.subjects.put(physicsSubject);
   for (const [examId, packageData] of Object.entries(physics2018Packages)) {
     await db.exams.put({ id: examId, subjectId: 'physics', title: packageData.title, year: packageData.year, questionCount: packageData.questions.length, durationMinutes: packageData.durationMinutes, packageVersion: '2018.1', downloaded: true, updatedAt: Date.now() });
-    await db.questions.bulkPut(packageData.questions.map((question, index) => ({ id: `${examId}-q-${question.sourceNumber}`, examId, order: index + 1, prompt: question.prompt, options: question.options, answerIndex: null, explanation: 'The source PDF contains questions and options only; no answer key was provided.' })));
+    await db.questions.bulkPut(packageData.questions.map((question, index) => ({ id: `${examId}-q-${question.sourceNumber}`, examId, order: index + 1, prompt: question.prompt, options: question.options, answerIndex: null, explanation: '' })));
   }
   if ((await db.downloads.count()) === 0) {
     await db.downloads.bulkAdd([
