@@ -594,7 +594,7 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
   --assistant-chat-surface: rgba(255,255,255,.09);
   --assistant-chat-line: rgba(255,255,255,.18);
   border-color: var(--assistant-chat-line);
-  background: linear-gradient(125deg, #39354d 0%, #48415e 28%, #354052 55%, #344951 78%, #45425a 100%);
+  background: linear-gradient(125deg, #403456 0%, #594777 25%, #3c5680 50%, #347b80 74%, #4a6d67 100%);
   background-size: 280% 280%;
   animation: assistant-gradient-drift 16s ease-in-out infinite;
   box-shadow: 0 20px 52px rgba(25,30,55,.3);
@@ -618,7 +618,7 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
   --assistant-chat-surface: rgba(255,255,255,.58);
   --assistant-chat-line: rgba(83,72,124,.16);
   border-color: var(--assistant-chat-line);
-  background: linear-gradient(125deg, #f2eaff 0%, #e7eaff 26%, #e5f2ff 52%, #e3f4f0 76%, #f5eaf4 100%);
+  background: linear-gradient(125deg, #e4d3ff 0%, #d2d9ff 25%, #c8e6ff 50%, #c7efdf 74%, #f1d6ec 100%);
   background-size: 280% 280%;
   box-shadow: 0 20px 52px rgba(51,55,91,.18);
 }
