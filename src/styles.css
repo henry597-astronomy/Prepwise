@@ -499,3 +499,41 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 [data-theme='light'] .subject-choice-list .subject-choice-card { color: #202744; }
 [data-theme='light'] .subject-choice-list .subject-choice-card strong { color: #202744; }
 [data-theme='light'] .subject-choice-list .subject-choice-card small { color: #58647d; }
+
+
+/* Final light-theme polish: more color, a clearer photo, and less empty space above Home. */
+[data-theme='light'] .home-hero-shade {
+  background: linear-gradient(180deg, rgba(8,20,43,.02) 0%, rgba(8,20,43,.08) 34%, rgba(8,20,43,.34) 62%, rgba(8,20,43,.74) 100%);
+}
+[data-theme='light'] .home-hero img { object-position: center 62%; }
+[data-theme='light'] .home-hero-copy .eyebrow { color: #ffe17a; text-shadow: 0 1px 8px rgba(0,0,0,.42); }
+[data-theme='light'] .home-hero-copy h2,
+[data-theme='light'] .home-hero-copy p:last-child {
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,.55);
+}
+[data-theme='light'] .dashboard-page .topbar { margin-top: -32px; margin-bottom: 8px; }
+
+[data-theme='light'] .subject-choice-mathematics,
+[data-theme='light'] .exam-card-mathematics .exam-card-banner,
+[data-theme='light'] .practice-exam-row.subject-choice-mathematics,
+[data-theme='light'] .daily-widget-focus { background: linear-gradient(125deg, #b7d0ff, #a5c4ff 58%, #91b4ff) !important; }
+[data-theme='light'] .subject-choice-physics,
+[data-theme='light'] .exam-card-physics .exam-card-banner,
+[data-theme='light'] .practice-exam-row.subject-choice-physics { background: linear-gradient(125deg, #d3baff, #c2a4ff 58%, #ad88f5) !important; }
+[data-theme='light'] .subject-choice-chemistry,
+[data-theme='light'] .exam-card-chemistry .exam-card-banner,
+[data-theme='light'] .practice-exam-row.subject-choice-chemistry,
+[data-theme='light'] .daily-widget-practice { background: linear-gradient(125deg, #a9e5cd, #93dabc 58%, #7ccfae) !important; }
+[data-theme='light'] .subject-choice-biology,
+[data-theme='light'] .exam-card-biology .exam-card-banner,
+[data-theme='light'] .practice-exam-row.subject-choice-biology,
+[data-theme='light'] .daily-widget-tip { background: linear-gradient(125deg, #ffd08a, #ffc26d 58%, #f3ad51) !important; }
+[data-theme='light'] .subject-choice-english,
+[data-theme='light'] .exam-card-english .exam-card-banner,
+[data-theme='light'] .practice-exam-row.subject-choice-english { background: linear-gradient(125deg, #a2dce2, #8acfd7 58%, #72c2cd) !important; }
+[data-theme='light'] .resource-highlight { background: linear-gradient(120deg, #d2c7ff, #c4c2fa 60%, #c0d3ff); }
+[data-theme='light'] .resource-blue { background: linear-gradient(145deg, #b7d0ff, #a5c4ff); }
+[data-theme='light'] .resource-green { background: linear-gradient(145deg, #a9e5cd, #93dabc); }
+[data-theme='light'] .resource-amber { background: linear-gradient(145deg, #ffd08a, #ffc26d); }
+[data-theme='light'] .resource-purple { background: linear-gradient(145deg, #d3baff, #c2a4ff); }
