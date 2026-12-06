@@ -396,7 +396,7 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 
 /* Light-mode banners should belong to the paper palette, not retain the dark-mode gradients. */
 [data-theme='light'] .home-hero-shade {
-  background: linear-gradient(180deg, rgba(247,249,255,.1) 0%, rgba(247,249,255,.18) 30%, rgba(247,249,255,.8) 62%, #f6f7fb 100%);
+  background: linear-gradient(180deg, rgba(247,249,255,.1) 0%, rgba(239,243,255,.22) 30%, rgba(232,237,252,.86) 62%, #e8edfc 100%);
 }
 [data-theme='light'] .home-hero-copy .eyebrow { color: #6245c2; text-shadow: none; }
 [data-theme='light'] .home-hero-copy h2,
@@ -420,7 +420,7 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 [data-theme='light'] .resource-card,
 [data-theme='light'] .daily-widget {
   color: #202744;
-  border-color: rgba(32,43,77,.1);
+  border-color: rgba(32,43,77,.14);
   box-shadow: 0 10px 25px rgba(36,47,78,.07);
 }
 [data-theme='light'] .exam-banner-subject strong,
@@ -461,39 +461,39 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 [data-theme='light'] .exam-card-mathematics .exam-card-banner,
 [data-theme='light'] .practice-exam-row.subject-choice-mathematics,
 [data-theme='light'] .daily-widget-focus {
-  background: linear-gradient(125deg, #edf4ff, #e2edff 58%, #d9e8ff) !important;
+  background: linear-gradient(125deg, #d7e5ff, #c6d9ff 58%, #b2ccff) !important;
 }
 [data-theme='light'] .subject-choice-physics,
 [data-theme='light'] .exam-card-physics .exam-card-banner,
 [data-theme='light'] .practice-exam-row.subject-choice-physics {
-  background: linear-gradient(125deg, #f4efff, #eee7ff 58%, #e7ddff) !important;
+  background: linear-gradient(125deg, #e0d2ff, #d2bdff 58%, #c4a9ff) !important;
 }
 [data-theme='light'] .subject-choice-chemistry,
 [data-theme='light'] .exam-card-chemistry .exam-card-banner,
 [data-theme='light'] .practice-exam-row.subject-choice-chemistry,
 [data-theme='light'] .daily-widget-practice {
-  background: linear-gradient(125deg, #e9f8f3, #def3ec 58%, #d4eee5) !important;
+  background: linear-gradient(125deg, #c9eedf, #b6e6d2 58%, #a0d9c4) !important;
 }
 [data-theme='light'] .subject-choice-biology,
 [data-theme='light'] .exam-card-biology .exam-card-banner,
 [data-theme='light'] .practice-exam-row.subject-choice-biology,
 [data-theme='light'] .daily-widget-tip {
-  background: linear-gradient(125deg, #fff5e8, #ffeedc 58%, #ffe5cb) !important;
+  background: linear-gradient(125deg, #ffe3bb, #ffd59f 58%, #ffc985) !important;
 }
 [data-theme='light'] .subject-choice-english,
 [data-theme='light'] .exam-card-english .exam-card-banner,
 [data-theme='light'] .practice-exam-row.subject-choice-english {
-  background: linear-gradient(125deg, #e8f6f7, #dff1f2 58%, #d4eaed) !important;
+  background: linear-gradient(125deg, #c5e9eb, #b2e0e4 58%, #9dd5dc) !important;
 }
 [data-theme='light'] .subject-choice-card::after,
 [data-theme='light'] .exam-card-banner::after,
 [data-theme='light'] .practice-category-card::after,
 [data-theme='light'] .daily-widget::after { border-color: rgba(55,67,103,.07); }
-[data-theme='light'] .resource-highlight { background: linear-gradient(120deg, #f2efff, #eeebfb 60%, #eaf0ff); }
-[data-theme='light'] .resource-blue { background: linear-gradient(145deg, #edf4ff, #e2edff); }
-[data-theme='light'] .resource-green { background: linear-gradient(145deg, #e9f8f3, #d8f0e7); }
-[data-theme='light'] .resource-amber { background: linear-gradient(145deg, #fff5e8, #ffead4); }
-[data-theme='light'] .resource-purple { background: linear-gradient(145deg, #f4efff, #e8e1ff); }
+[data-theme='light'] .resource-highlight { background: linear-gradient(120deg, #e2d9ff, #d7d1fb 60%, #d3deff); }
+[data-theme='light'] .resource-blue { background: linear-gradient(145deg, #d7e5ff, #c6d9ff); }
+[data-theme='light'] .resource-green { background: linear-gradient(145deg, #c9eedf, #b6e6d2); }
+[data-theme='light'] .resource-amber { background: linear-gradient(145deg, #ffe3bb, #ffd59f); }
+[data-theme='light'] .resource-purple { background: linear-gradient(145deg, #e0d2ff, #d2bdff); }
 [data-theme='light'] .practice-category-card:hover,
 [data-theme='light'] .practice-exam-row:hover { filter: saturate(1.05) brightness(.99); }
 [data-theme='light'] .subject-choice-list .subject-choice-card { color: #202744; }
