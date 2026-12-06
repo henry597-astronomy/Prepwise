@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from 'react';
-import { ArrowUp, Send, Sparkles, X } from 'lucide-react';
+import { Send, Sparkles, X } from 'lucide-react';
 
 type PetPosition = { left: number; top: number };
 type DragState = PetPosition & {
@@ -35,7 +35,6 @@ export function FloatingAssistant() {
   const [position, setPosition] = useState<PetPosition | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [question, setQuestion] = useState('');
-  const [lastQuestion, setLastQuestion] = useState('');
   const [reply, setReply] = useState('');
   const [isThinking, setIsThinking] = useState(false);
   const [usingOfflineFallback, setUsingOfflineFallback] = useState(false);
@@ -121,7 +120,6 @@ export function FloatingAssistant() {
     const clean = question.trim();
     if (!clean || isThinking) return;
     setQuestion('');
-    setLastQuestion(clean);
     setIsThinking(true);
     setUsingOfflineFallback(false);
     try {
@@ -135,22 +133,10 @@ export function FloatingAssistant() {
   }
 
   if (expanded) return <section className="floating-assistant expanded" aria-label="Prepwise AI assistant">
-    <header className="assistant-chat-header">
-      <span className="assistant-chat-logo"><Sparkles size={19} /></span>
-      <div className="assistant-chat-title"><div><strong>Prepwise AI</strong><span className="assistant-live-dot" /></div><small>{usingOfflineFallback ? 'Offline study support' : 'Your personal study companion'}</small></div>
-      <button className="assistant-close" aria-label="Collapse AI assistant" onClick={() => setExpanded(false)}><X size={18} /></button>
-    </header>
-    <div className="assistant-chat-scroll">
-      {!lastQuestion && <div className="assistant-welcome-card"><span className="assistant-welcome-sparkle"><Sparkles size={16} /></span><p className="assistant-chat-eyebrow">YOUR STUDY COMPANION</p><h3>What are we learning today?</h3><p>Ask for a clear explanation, a helpful hint, or a plan for your next study session.</p></div>}
-      {lastQuestion && <div className="assistant-chat-user"><span>{lastQuestion}</span></div>}
-      <div className="assistant-chat-answer">
-        <span className="assistant-answer-avatar"><Sparkles size={14} /></span>
-        <div className="assistant-answer-card"><div className="assistant-answer-meta"><strong>Prepwise AI</strong><small>{isThinking ? 'Thinking' : usingOfflineFallback ? 'Offline mode' : 'Study support'}</small></div><p>{isThinking ? <span className="assistant-thinking"><i /><i /><i />Thinking it through…</span> : reply || 'I’m here to help you understand it, one step at a time.'}</p></div>
-      </div>
-      {!lastQuestion && <div className="floating-suggestions">{starterPrompts.map((prompt) => <button key={prompt} onClick={() => setQuestion(prompt)}>{prompt}<ArrowUp size={11} /></button>)}</div>}
-    </div>
-    <form className="floating-assistant-input" onSubmit={submit}><input value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask a question or share a topic…" aria-label="Type your question" disabled={isThinking} /><button type="submit" aria-label="Send question" disabled={isThinking || !question.trim()}><Send size={17} /></button></form>
-    <p className="assistant-chat-footnote">Made for learning, not just answers</p>
+    <button className="assistant-close" aria-label="Collapse AI assistant" onClick={() => setExpanded(false)}><X size={18} /></button>
+    <div className="floating-assistant-heading"><span className="assistant-orb"><Sparkles size={18} /></span><div><strong>Prepwise AI</strong><small>{usingOfflineFallback ? 'Offline study support' : 'Online study support with offline fallback'}</small></div></div>
+    <div className="floating-assistant-body"><div className="floating-reply">{isThinking ? 'Thinking…' : reply || 'Ask me about a topic, exam question, or revision plan.'}</div><div className="floating-suggestions">{starterPrompts.map((prompt) => <button key={prompt} onClick={() => setQuestion(prompt)}>{prompt}</button>)}</div></div>
+    <form className="floating-assistant-input" onSubmit={submit}><input value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Type your question…" aria-label="Type your question" disabled={isThinking} /><button type="submit" aria-label="Send question" disabled={isThinking}><Send size={17} /></button></form>
   </section>;
 
   const petStyle = position
