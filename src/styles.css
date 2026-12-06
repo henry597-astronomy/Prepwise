@@ -587,23 +587,36 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 .floating-assistant.professor-pet.dragging:active { transform: none; }
 
 
-/* Keep the chat simple and carry the bold banner gradient through the whole panel. */
+/* Keep the chat simple with a softer, theme-aware banner-inspired color palette. */
 .floating-assistant.expanded {
-  border-color: rgba(255,255,255,.32);
-  background: linear-gradient(135deg, #7955e9 0%, #5633c4 58%, #3b2485 100%);
-  box-shadow: 0 22px 56px rgba(49,26,120,.4);
+  --assistant-chat-text: #f5f3ff;
+  --assistant-chat-muted: rgba(245,243,255,.76);
+  --assistant-chat-surface: rgba(255,255,255,.09);
+  --assistant-chat-line: rgba(255,255,255,.18);
+  border-color: var(--assistant-chat-line);
+  background: linear-gradient(135deg, #39354d 0%, #354052 54%, #344951 100%);
+  box-shadow: 0 20px 52px rgba(25,30,55,.3);
 }
-.floating-assistant.expanded .floating-assistant-heading { border-bottom-color: rgba(255,255,255,.22); }
-.floating-assistant.expanded .floating-assistant-heading strong { color: #fff; }
-.floating-assistant.expanded .floating-assistant-heading small { color: rgba(255,255,255,.78); }
-.floating-assistant.expanded .assistant-orb { color: #fff; border-color: rgba(255,255,255,.32); background: rgba(255,255,255,.17); }
-.floating-assistant.expanded .assistant-close { color: #fff; }
-.floating-assistant.expanded .assistant-close:hover { color: #fff; background: rgba(255,255,255,.16); }
-.floating-assistant.expanded .floating-reply { color: #fff; border-color: rgba(255,255,255,.24); background: rgba(255,255,255,.13); }
-.floating-assistant.expanded .floating-suggestions button { color: #fff; border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.12); }
-.floating-assistant.expanded .floating-suggestions button:hover { background: rgba(255,255,255,.2); }
-.floating-assistant.expanded .floating-assistant-input { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.96); }
-.floating-assistant.expanded .floating-assistant-input input { color: #1b2342; }
-.floating-assistant.expanded .floating-assistant-input input::placeholder { color: #69718a; }
-.floating-assistant.expanded .floating-assistant-input button { background: #5130b8; }
-[data-theme='light'] .floating-assistant.expanded { background: linear-gradient(135deg, #7955e9 0%, #5633c4 58%, #3b2485 100%); box-shadow: 0 22px 56px rgba(49,26,120,.34); }
+.floating-assistant.expanded .floating-assistant-heading { border-bottom-color: var(--assistant-chat-line); }
+.floating-assistant.expanded .floating-assistant-heading strong,
+.floating-assistant.expanded .assistant-close { color: var(--assistant-chat-text); }
+.floating-assistant.expanded .floating-assistant-heading small { color: var(--assistant-chat-muted); }
+.floating-assistant.expanded .assistant-orb { color: #fff; border-color: rgba(255,255,255,.26); background: linear-gradient(145deg, #a995dc, #7899b6); }
+.floating-assistant.expanded .assistant-close:hover { color: var(--assistant-chat-text); background: var(--assistant-chat-surface); }
+.floating-assistant.expanded .floating-reply { color: var(--assistant-chat-text); border-color: var(--assistant-chat-line); background: var(--assistant-chat-surface); }
+.floating-assistant.expanded .floating-suggestions button { color: var(--assistant-chat-text); border-color: var(--assistant-chat-line); background: var(--assistant-chat-surface); }
+.floating-assistant.expanded .floating-suggestions button:hover { background: color-mix(in srgb, var(--assistant-chat-surface) 75%, white); }
+.floating-assistant.expanded .floating-assistant-input { border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.94); }
+.floating-assistant.expanded .floating-assistant-input input { color: #34334f; }
+.floating-assistant.expanded .floating-assistant-input input::placeholder { color: #78768d; }
+.floating-assistant.expanded .floating-assistant-input button { background: linear-gradient(145deg, #8b79bd, #6689a7); }
+[data-theme='light'] .floating-assistant.expanded {
+  --assistant-chat-text: #39354f;
+  --assistant-chat-muted: #69647e;
+  --assistant-chat-surface: rgba(255,255,255,.58);
+  --assistant-chat-line: rgba(83,72,124,.16);
+  border-color: var(--assistant-chat-line);
+  background: linear-gradient(135deg, #f2eaff 0%, #eaf0ff 55%, #e7f4f2 100%);
+  box-shadow: 0 20px 52px rgba(51,55,91,.18);
+}
+[data-theme='light'] .floating-assistant.expanded .assistant-orb { color: #fff; border-color: rgba(255,255,255,.5); }
