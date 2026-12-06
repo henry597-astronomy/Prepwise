@@ -537,3 +537,47 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 [data-theme='light'] .resource-green { background: linear-gradient(145deg, #a9e5cd, #93dabc); }
 [data-theme='light'] .resource-amber { background: linear-gradient(145deg, #ffd08a, #ffc26d); }
 [data-theme='light'] .resource-purple { background: linear-gradient(145deg, #d3baff, #c2a4ff); }
+
+
+/* Expanded floating assistant: roughly 30% taller, with colors driven by the active theme. */
+.floating-assistant.expanded {
+  height: min(330px, calc(100dvh - 110px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--purple-bright) 30%, var(--line));
+  background: var(--panel);
+  touch-action: auto;
+}
+.floating-assistant.expanded .floating-assistant-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.floating-assistant.expanded .floating-assistant-input { flex-shrink: 0; background: var(--panel-raised); border-color: var(--line); }
+.floating-assistant.expanded .floating-assistant-input input { color: var(--text); }
+.floating-assistant.expanded .floating-reply {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--purple) 20%, var(--line));
+  background: color-mix(in srgb, var(--purple) 10%, var(--panel));
+}
+.floating-assistant.expanded .floating-suggestions button {
+  color: var(--muted);
+  border-color: var(--line);
+  background: var(--panel-raised);
+}
+.floating-assistant.expanded .assistant-close { color: var(--muted); }
+.floating-assistant.expanded .assistant-close:hover { color: var(--text); background: color-mix(in srgb, var(--text) 7%, transparent); }
+[data-theme='light'] .floating-assistant.expanded {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--purple) 24%, var(--line));
+  background: var(--panel);
+  box-shadow: 0 20px 60px rgba(30,41,70,.2);
+}
+[data-theme='light'] .floating-assistant.expanded .assistant-orb {
+  color: #fff;
+  border-color: rgba(105,68,219,.2);
+  background: var(--purple);
+}
