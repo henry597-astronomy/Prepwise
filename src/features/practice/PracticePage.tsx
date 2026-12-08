@@ -14,14 +14,25 @@ function formatTime(seconds: number) {
   return `${minutes}:${remaining}`;
 }
 
-function PracticeChooser({ subjects, exams, onChoose }: { subjects: Subject[]; exams: Exam[]; onChoose: (examId: string) => void }) {
+function PracticeModeToolbar({ mode, onChange }: { mode: SessionMode; onChange: (mode: SessionMode) => void }) {
+  return <div className="practice-mode-toolbar">
+    <span className="practice-mode-toolbar-label">Mode</span>
+    <div className="practice-mode-switch" role="group" aria-label="Choose study mode">
+      <button type="button" aria-pressed={mode === 'practice'} onClick={() => onChange('practice')}><BookOpen size={14} /> Practice</button>
+      <button type="button" aria-pressed={mode === 'exam'} onClick={() => onChange('exam')}><Clock3 size={14} /> Exam</button>
+    </div>
+  </div>;
+}
+
+function PracticeChooser({ subjects, exams, mode, onModeChange, onChoose }: { subjects: Subject[]; exams: Exam[]; mode: SessionMode; onModeChange: (mode: SessionMode) => void; onChoose: (examId: string) => void }) {
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>();
   const selectedSubject = subjects.find((subject) => subject.id === selectedSubjectId);
   const subjectExams = exams.filter((exam) => exam.subjectId === selectedSubjectId).sort((a, b) => b.year - a.year);
 
   if (selectedSubject) {
     return <div className="page inner-page practice-chooser">
-      <header className="inner-header"><div><p className="eyebrow">{selectedSubject.name} practice</p><h1>Choose an exam set</h1><p className="muted">Select a year to begin a focused practice session.</p></div></header>
+      <PracticeModeToolbar mode={mode} onChange={onModeChange} />
+      <header className="inner-header"><div><p className="eyebrow">{selectedSubject.name} · {mode === 'exam' ? 'Exam' : 'Practice'} mode</p><h1>Choose an exam set</h1><p className="muted">Select a year to begin.</p></div></header>
       <button className="back-link" onClick={() => setSelectedSubjectId(undefined)}><ArrowLeft size={16} /> All subjects</button>
       <div className="practice-exam-list">{subjectExams.length ? subjectExams.map((exam) => <button className={`practice-exam-row subject-choice-${selectedSubject.slug}`} key={exam.id} onClick={() => onChoose(exam.id)}>
         <span className="practice-exam-icon"><IconBadge name={selectedSubject.icon as 'calculator'} color={selectedSubject.color} size="small" /></span>
@@ -32,7 +43,8 @@ function PracticeChooser({ subjects, exams, onChoose }: { subjects: Subject[]; e
   }
 
   return <div className="page inner-page practice-chooser">
-    <header className="inner-header"><div><p className="eyebrow">Practice library</p><h1>Choose a subject</h1><p className="muted">Tap a subject to browse its exam years.</p></div></header>
+    <PracticeModeToolbar mode={mode} onChange={onModeChange} />
+    <header className="inner-header"><div><p className="eyebrow">{mode === 'exam' ? 'Exam mode' : 'Practice mode'}</p><h1>Choose a subject</h1><p className="muted">Choose a subject, then select a paper.</p></div></header>
     <div className="practice-category-grid">{subjects.map((subject) => {
       const subjectExams = exams.filter((exam) => exam.subjectId === subject.id);
       return <button className={`practice-category-card subject-choice-${subject.slug}`} key={subject.id} onClick={() => setSelectedSubjectId(subject.id)}>
@@ -49,8 +61,7 @@ export function PracticePage() {
   const subjects = useLiveQuery(() => db.subjects.toArray(), [], []) ?? [];
   const exams = useLiveQuery(() => db.exams.toArray(), [], []) ?? [];
   const requestedExamId = searchParams.get('exam');
-  const modeParam = searchParams.get('mode');
-  const sessionMode: SessionMode | undefined = modeParam === 'practice' || modeParam === 'exam' ? modeParam : undefined;
+  const sessionMode: SessionMode = searchParams.get('mode') === 'exam' ? 'exam' : 'practice';
   const selectedExam = exams.find((exam) => exam.id === requestedExamId);
   const selectedSubject = subjects.find((subject) => subject.id === selectedExam?.subjectId);
   const questions = useLiveQuery(() => selectedExam ? loadPracticeQuestions(selectedExam.id) : Promise.resolve([]), [selectedExam?.id], []) ?? [];
@@ -74,10 +85,10 @@ export function PracticePage() {
   }, [current?.id, savedResponses]);
 
   useEffect(() => {
-    if (selectedExam && sessionMode && questions.length && !attemptId && !finished) {
+    if (selectedExam && questions.length && !attemptId && !finished) {
       void createAttempt(selectedExam.id).then((attempt) => { setAttemptId(attempt.id); setSecondsLeft(selectedExam.durationMinutes * 60); });
     }
-  }, [selectedExam?.id, sessionMode, questions.length, attemptId, finished]);
+  }, [selectedExam?.id, questions.length, attemptId, finished]);
 
   useEffect(() => {
     if (sessionMode !== 'exam' || !selectedExam?.durationMinutes || !attemptId || finished || secondsLeft <= 0) return;
@@ -115,7 +126,7 @@ export function PracticePage() {
     setScore(0);
     setFinished(false);
     setSecondsLeft(0);
-    setSearchParams({ exam: selectedExam?.id ?? '', mode });
+    setSearchParams(selectedExam ? { exam: selectedExam.id, mode } : { mode });
   };
   const restart = () => {
     setAttemptId(undefined);
@@ -127,25 +138,8 @@ export function PracticePage() {
     setSecondsLeft(0);
   };
 
-  if (!selectedExam) return <PracticeChooser subjects={subjects} exams={exams} onChoose={(examId) => setSearchParams({ exam: examId })} />;
-  if (!questions.length) return <div className="page inner-page"><button className="back-link" onClick={() => setSearchParams({})}><ArrowLeft size={16} /> Choose another test</button><div className="empty-state"><p className="eyebrow">{selectedSubject?.name} · {selectedExam.year}</p><h1>Practice content is not imported yet.</h1><p className="muted">This year is listed in the library, but its local questions are still waiting for an exam package import.</p></div></div>;
-
-  if (!sessionMode) return <div className="page inner-page practice-mode-chooser">
-    <button className="back-link" onClick={() => setSearchParams({})}><ArrowLeft size={16} /> Choose another test</button>
-    <header className="inner-header"><div><p className="eyebrow">{selectedSubject?.name} · {selectedExam.year}</p><h1>Choose a mode</h1><p className="muted">{selectedExam.title} · {selectedExam.questionCount} questions</p></div></header>
-    <div className="practice-mode-grid">
-      <button className="practice-mode-card practice-mode-card-practice" onClick={() => switchMode('practice')}>
-        <span className="practice-mode-icon"><BookOpen size={20} /></span><strong>Practice mode</strong>
-        <p>Answer one question at a time and see the correct answer and explanation immediately. No timer.</p>
-        <span className="practice-category-cta">Start practice <ArrowRight size={15} /></span>
-      </button>
-      <button className="practice-mode-card practice-mode-card-exam" onClick={() => switchMode('exam')}>
-        <span className="practice-mode-icon"><Clock3 size={20} /></span><strong>Exam mode</strong>
-        <p>Complete the paper without answer feedback during the attempt. Your score appears when you finish.{selectedExam.durationMinutes > 0 ? ` Timer: ${selectedExam.durationMinutes} minutes.` : ' Untimed; no duration is specified in the source paper.'}</p>
-        <span className="practice-category-cta">Start exam <ArrowRight size={15} /></span>
-      </button>
-    </div>
-  </div>;
+  if (!selectedExam) return <PracticeChooser subjects={subjects} exams={exams} mode={sessionMode} onModeChange={switchMode} onChoose={(examId) => setSearchParams({ exam: examId, mode: sessionMode })} />;
+  if (!questions.length) return <div className="page inner-page"><button className="back-link" onClick={() => setSearchParams({ mode: sessionMode })}><ArrowLeft size={16} /> Choose another test</button><div className="empty-state"><p className="eyebrow">{selectedSubject?.name} · {selectedExam.year}</p><h1>Practice content is not imported yet.</h1><p className="muted">This year is listed in the library, but its local questions are still waiting for an exam package import.</p></div></div>;
 
   if (finished) return <div className="page inner-page practice-result">
     <div className="result-icon"><CheckCircle2 size={42} /></div><p className="eyebrow">{sessionMode === 'exam' ? 'Exam complete' : 'Practice complete'}</p><h1>{score} / {questions.length}</h1>
