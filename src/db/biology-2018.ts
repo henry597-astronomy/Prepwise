@@ -6,7 +6,7 @@ export const biology2018Packages = {
   'biology-2018-v1': {
     title: 'Biology UEE 2018 · Multiple-Choice Paper',
     year: 2018,
-    durationMinutes: 120,
+    durationMinutes: 0,
     questions: [
       {
         "sourceNumber": 1,
