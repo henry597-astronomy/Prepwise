@@ -713,8 +713,25 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 [data-theme='light'] .explanation.incorrect { color: #9b3524; border-color: rgba(155,53,36,.18); background: #fff0eb; }
 [data-theme='light'] .practice-page .save-note { color: #58647d; }
 
-/* Compact in-profile controls for personalizing the floating study pet. */
+/* Profile keeps pet choices tucked behind one clear customization button. */
 .pet-customization { margin-bottom: 14px; }
+.customize-pet-button { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 68px; margin-top: 9px; padding: 9px 12px; color: var(--text); border: 1px solid color-mix(in srgb, var(--purple-bright) 24%, var(--line)); border-radius: 15px; background: linear-gradient(115deg, color-mix(in srgb, var(--purple) 12%, var(--panel-raised)), color-mix(in srgb, #ffcf7a 8%, var(--panel-raised))); text-align: left; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.customize-pet-button:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--purple-bright) 48%, var(--line)); box-shadow: 0 8px 22px rgba(100,72,170,.12); }
+.customize-pet-preview { position: relative; display: grid; place-items: center; width: 46px; height: 46px; flex: 0 0 46px; overflow: hidden; border-radius: 14px; background: radial-gradient(circle, color-mix(in srgb, var(--purple-bright) 26%, transparent), color-mix(in srgb, var(--purple) 10%, var(--panel))); font-size: 30px; }
+.customize-pet-preview img { width: 48px; height: 48px; object-fit: contain; }
+.customize-pet-preview-badge { position: absolute; right: -1px; bottom: -1px; display: grid; place-items: center; width: 20px; height: 20px; border: 2px solid var(--panel); border-radius: 50%; background: color-mix(in srgb, #ffd985 55%, var(--panel-raised)); font-size: 12px; }
+.customize-pet-copy { display: grid; min-width: 0; gap: 3px; flex: 1; }
+.customize-pet-copy strong { font-size: 12px; }
+.customize-pet-copy small { overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.customize-pet-button > svg { color: var(--muted); }
+.pet-customize-layer { position: fixed; z-index: 10000; inset: 0; display: grid; place-items: center; padding: 18px; }
+.pet-customize-backdrop { position: absolute; inset: 0; width: 100%; border: 0; background: rgba(12,15,28,.62); backdrop-filter: blur(7px); }
+.pet-customize-dialog { position: relative; z-index: 1; display: flex; flex-direction: column; width: min(100%, 480px); max-height: min(86dvh, 760px); overflow: hidden; color: var(--text); border: 1px solid color-mix(in srgb, var(--purple-bright) 25%, var(--line)); border-radius: 23px; background: var(--panel); box-shadow: 0 25px 90px rgba(5,8,20,.45); animation: pet-dialog-in .2s ease-out both; }
+.pet-customize-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 14px; border-bottom: 1px solid var(--line); background: linear-gradient(120deg, color-mix(in srgb, var(--purple) 10%, var(--panel)), color-mix(in srgb, #ffd985 7%, var(--panel))); }
+.pet-customize-header .eyebrow { margin: 0 0 3px; color: var(--purple-bright); font-size: 9px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+.pet-customize-header h2 { margin: 0; font-size: 19px; }
+.pet-customize-content { overflow-y: auto; padding: 4px 20px 22px; }
+.pet-customize-section-label { margin: 17px 0 8px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
 .pet-avatar-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .pet-avatar-option { position: relative; display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 54px; padding: 7px 9px; color: var(--text); border: 1px solid var(--line); border-radius: 13px; background: color-mix(in srgb, var(--panel-raised) 72%, transparent); text-align: left; font-size: 10px; font-weight: 700; transition: border-color .18s ease, background .18s ease, transform .18s ease; }
 .pet-avatar-option:hover { transform: translateY(-1px); }
@@ -732,6 +749,13 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 .pet-theme-option.pet-theme-ocean:not(.active) > span { background: #36a8e0; }
 .pet-theme-option.pet-theme-sunset:not(.active) > span { background: #f28a64; }
 .pet-theme-option.pet-theme-mint:not(.active) > span { background: #43c99a; }
+.pet-style-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.pet-style-option { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 0; min-height: 70px; padding: 7px 4px; color: var(--text); border: 1px solid var(--line); border-radius: 13px; background: color-mix(in srgb, var(--panel-raised) 75%, transparent); font-size: 9px; font-weight: 700; }
+.pet-style-option:hover { border-color: color-mix(in srgb, var(--purple-bright) 45%, var(--line)); }
+.pet-style-option.active { border-color: color-mix(in srgb, var(--purple-bright) 62%, var(--line)); background: color-mix(in srgb, var(--purple) 13%, var(--panel-raised)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--purple-bright) 14%, transparent); }
+.pet-style-option > svg { position: absolute; top: 5px; right: 5px; color: var(--purple-bright); }
+.pet-style-emoji { display: grid; place-items: center; height: 30px; font-size: 23px; }
+@keyframes pet-dialog-in { from { opacity: 0; transform: translateY(9px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
 /* Color the pet's soft aura to match its profile selection; the pet stays compact and draggable. */
 .floating-assistant.professor-pet::before { transition: background .25s ease; }
@@ -739,7 +763,12 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 .floating-assistant.professor-pet.pet-theme-ocean::before { background: radial-gradient(circle, rgba(54,168,224,.82), rgba(26,95,177,.2) 68%, transparent 72%); }
 .floating-assistant.professor-pet.pet-theme-sunset::before { background: radial-gradient(circle, rgba(242,138,100,.82), rgba(181,76,68,.2) 68%, transparent 72%); }
 .floating-assistant.professor-pet.pet-theme-mint::before { background: radial-gradient(circle, rgba(67,201,154,.82), rgba(30,132,112,.2) 68%, transparent 72%); }
-.floating-assistant.professor-pet .pet-character { position: relative; z-index: 1; display: grid; place-items: center; width: 94px; height: 94px; font-size: 57px; line-height: 1; filter: drop-shadow(0 7px 7px rgba(0,0,0,.22)); animation: professor-pet-idle 3.4s ease-in-out infinite; transform-origin: 50% 82%; }
-.floating-assistant.professor-pet.dragging .pet-character { animation: none; }
-@media (max-width: 600px) { .floating-assistant.professor-pet .pet-character { width: 84px; height: 84px; font-size: 51px; } }
-@media (prefers-reduced-motion: reduce) { .floating-assistant.professor-pet .pet-character { animation: none; } }
+.floating-assistant.professor-pet .pet-character-stage { position: relative; z-index: 1; display: grid; place-items: center; width: 94px; height: 94px; filter: drop-shadow(0 7px 7px rgba(0,0,0,.22)); animation: professor-pet-idle 3.4s ease-in-out infinite; transform-origin: 50% 82%; }
+.floating-assistant.professor-pet .pet-image { width: 94px; height: 94px; object-fit: contain; animation: none; }
+.floating-assistant.professor-pet .pet-character { display: grid; place-items: center; width: 100%; height: 100%; font-size: 57px; line-height: 1; }
+.floating-assistant.professor-pet .pet-accessory-overlay, .floating-assistant.professor-pet .pet-outfit-overlay { position: absolute; z-index: 2; display: grid; place-items: center; pointer-events: none; user-select: none; filter: drop-shadow(0 2px 2px rgba(34,27,48,.35)); }
+.floating-assistant.professor-pet .pet-accessory-overlay { top: 2px; right: 8px; width: 31px; height: 31px; border: 1.5px solid rgba(255,255,255,.8); border-radius: 50%; background: radial-gradient(circle at 35% 28%, #fff7da, #ffd28d 74%); font-size: 20px; transform: rotate(8deg); }
+.floating-assistant.professor-pet .pet-outfit-overlay { right: 13px; bottom: 6px; width: 34px; height: 34px; border: 1.5px solid rgba(255,255,255,.86); border-radius: 12px 12px 15px 15px; background: linear-gradient(145deg, #fff, #f4e7ff); font-size: 22px; transform: rotate(-6deg); }
+.floating-assistant.professor-pet.dragging .pet-character-stage { animation: none; }
+@media (max-width: 600px) { .floating-assistant.professor-pet .pet-character-stage, .floating-assistant.professor-pet .pet-image { width: 84px; height: 84px; } .floating-assistant.professor-pet .pet-character { font-size: 51px; } .floating-assistant.professor-pet .pet-accessory-overlay { right: 5px; } }
+@media (prefers-reduced-motion: reduce) { .floating-assistant.professor-pet .pet-character-stage, .pet-customize-dialog { animation: none; } }
