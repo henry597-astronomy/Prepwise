@@ -3,8 +3,8 @@ import { BookOpenCheck, Lightbulb, Target } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/db/schema';
 
-let welcomeShownThisAppSession = false;
-const WELCOME_DURATION_MS = 5_200;
+const WELCOME_SESSION_KEY = 'prepwise-welcome-seen-v1';
+const WELCOME_DURATION_MS = 9_000;
 
 export function DashboardPage() {
   const profile = useLiveQuery(() => db.profiles.get('local-demo'), [], undefined);
@@ -13,16 +13,20 @@ export function DashboardPage() {
   const displayName = String(profile?.displayName ?? 'Student');
   const [activeWidget, setActiveWidget] = useState(0);
   const [loadingProgress, setLoadingProgress] = useState(0);
-  const [showWelcome, setShowWelcome] = useState(() => {
-    if (welcomeShownThisAppSession) return false;
-    welcomeShownThisAppSession = true;
-    return true;
-  });
+  const [showWelcome, setShowWelcome] = useState(() => sessionStorage.getItem(WELCOME_SESSION_KEY) !== 'true');
+  const [welcomeLine, setWelcomeLine] = useState(0);
 
   useEffect(() => {
     if (!showWelcome) return;
+    sessionStorage.setItem(WELCOME_SESSION_KEY, 'true');
+    const lines = [
+      window.setTimeout(() => setWelcomeLine(1), 2_100),
+      window.setTimeout(() => setWelcomeLine(2), 3_700),
+      window.setTimeout(() => setWelcomeLine(3), 5_500),
+      window.setTimeout(() => setWelcomeLine(0), 7_600),
+    ];
     const timer = window.setTimeout(() => setShowWelcome(false), WELCOME_DURATION_MS);
-    return () => window.clearTimeout(timer);
+    return () => { lines.forEach(window.clearTimeout); window.clearTimeout(timer); };
   }, [showWelcome]);
 
   useEffect(() => {
@@ -50,7 +54,12 @@ export function DashboardPage() {
   if (showWelcome) return <div className="quote-splash quote-loading welcome-splash" role="status" aria-busy="true">
     <div className="welcome-brand"><img className="quote-splash-logo" src="/icons/intetance-logo-192.png" alt="" /><span>Prepwise<span>.</span></span></div>
     <div className="welcome-cat-intro" aria-hidden="true"><img className="welcome-cat-tail" src="/icons/assistant-professor-cat-tail.png" alt="" /><img className="welcome-cat-body" src="/icons/assistant-professor-cat-body.png" alt="" /></div>
-    <div className="welcome-copy"><p className="eyebrow">Hey, {displayName}!</p><h1>Welcome to Prepwise.</h1><p>I’m your study buddy. I’m here to help you learn, practice, and reach your goals.</p></div>
+    <div className="welcome-particles" aria-hidden="true">{Array.from({ length: 16 }, (_, index) => <i key={index} />)}</div>
+    <div className="welcome-conversation" role="status" aria-live="polite">
+      {welcomeLine === 1 && <p key="name" className="welcome-bubble">Hi, {displayName}!</p>}
+      {welcomeLine === 2 && <p key="hello" className="welcome-bubble">Welcome to Prepwise!</p>}
+      {welcomeLine === 3 && <p key="help" className="welcome-bubble">I can help you understand topics, practice questions, and plan your study sessions.</p>}
+    </div>
     <div className="quote-loading-status"><span>Your study buddy is here…</span><strong>{loadingProgress}%</strong></div>
     <div className="quote-loading-track" aria-hidden="true"><div style={{ width: `${loadingProgress}%` }} /></div>
   </div>;

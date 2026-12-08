@@ -42,6 +42,7 @@ export function AuthPage({ onAuthenticated }: { onAuthenticated: () => void }) {
         return setError('That name and password do not match this device.');
       }
     } else {
+      sessionStorage.removeItem('prepwise-welcome-seen-v1');
       localStorage.setItem(ACCOUNT_KEY, JSON.stringify({ displayName: cleanName, password }));
       const current = await db.profiles.get('local-demo');
       const profile: StudentProfile = {
