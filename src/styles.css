@@ -659,6 +659,8 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 @keyframes assistant-rainbow-rotate {
   to { --assistant-rainbow-angle: 360deg; }
 }
+/* Preserve intentional row and list breaks in imported exam question prompts. */
+.practice-page .question-card h2 { white-space: pre-line; }
 @media (prefers-reduced-motion: reduce) {
   .floating-assistant.expanded { animation: none; background-position: 50% 50%; }
 }

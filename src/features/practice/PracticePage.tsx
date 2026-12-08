@@ -60,7 +60,7 @@ export function PracticePage() {
 
   const progress = useMemo(() => questions.length ? ((currentIndex + (submitted ? 1 : 0)) / questions.length) * 100 : 0, [currentIndex, questions.length, submitted]);
   const submitAnswer = async () => { if (!current || selected === undefined || !attemptId || submitted) return; const correct = await answerQuestion(attemptId, current, selected); if (correct) setScore((value) => value + 1); setSubmitted(true); };
-  const nextQuestion = () => { if (currentIndex >= questions.length - 1) { if (attemptId) void completeAttempt(attemptId, score + (current?.answerIndex !== null && selected === current?.answerIndex ? 1 : 0), questions.length); setFinished(true); } else { setCurrentIndex((value) => value + 1); setSelected(undefined); setSubmitted(false); } };
+  const nextQuestion = () => { if (currentIndex >= questions.length - 1) { if (attemptId) void completeAttempt(attemptId, score, questions.length); setFinished(true); } else { setCurrentIndex((value) => value + 1); setSelected(undefined); setSubmitted(false); } };
   const restart = () => { setSearchParams({ exam: selectedExam?.id ?? '' }); setAttemptId(undefined); setCurrentIndex(0); setSelected(undefined); setSubmitted(false); setScore(0); setFinished(false); setSecondsLeft(0); };
 
   if (!selectedExam) return <PracticeChooser subjects={subjects} exams={exams} onChoose={(examId) => setSearchParams({ exam: examId })} />;
