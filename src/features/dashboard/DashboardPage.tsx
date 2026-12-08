@@ -4,7 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/db/schema';
 
 const WELCOME_SESSION_KEY = 'prepwise-welcome-seen-v1';
-const WELCOME_DURATION_MS = 9_000;
+const WELCOME_DURATION_MS = 25_000;
 
 export function DashboardPage() {
   const profile = useLiveQuery(() => db.profiles.get('local-demo'), [], undefined);
@@ -20,10 +20,10 @@ export function DashboardPage() {
     if (!showWelcome) return;
     sessionStorage.setItem(WELCOME_SESSION_KEY, 'true');
     const lines = [
-      window.setTimeout(() => setWelcomeLine(1), 2_100),
-      window.setTimeout(() => setWelcomeLine(2), 3_700),
-      window.setTimeout(() => setWelcomeLine(3), 5_500),
-      window.setTimeout(() => setWelcomeLine(0), 7_600),
+      window.setTimeout(() => setWelcomeLine(1), 3_000),
+      window.setTimeout(() => setWelcomeLine(2), 9_000),
+      window.setTimeout(() => setWelcomeLine(3), 16_000),
+      window.setTimeout(() => setWelcomeLine(0), 23_000),
     ];
     const timer = window.setTimeout(() => setShowWelcome(false), WELCOME_DURATION_MS);
     return () => { lines.forEach(window.clearTimeout); window.clearTimeout(timer); };

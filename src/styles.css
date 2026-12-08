@@ -795,19 +795,22 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 .welcome-brand { position: absolute !important; top: max(20px, calc(env(safe-area-inset-top) + 12px)); left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -.03em; }
 .welcome-brand > span > span { color: #ffe01a; }
 .quote-splash-logo { width: 54px; height: 54px; margin: 0; padding: 5px; object-fit: contain; background: #fff; border: 2px solid rgba(255,255,255,.76); border-radius: 16px; box-shadow: 0 10px 26px rgba(0,0,0,.28); }
-.welcome-cat-intro { position: fixed !important; z-index: 3 !important; left: calc(100vw - 86px); top: calc(100dvh - 176px); width: 74px; height: 74px; transform-origin: center; pointer-events: none; opacity: 0; filter: drop-shadow(0 15px 19px rgba(0,0,0,.36)); animation: welcome-cat-journey 9s cubic-bezier(.2,.75,.25,1) both; }
+.welcome-cat-intro { position: fixed !important; z-index: 3 !important; left: calc(100vw - 86px); top: calc(100dvh - 176px); width: 74px; height: 74px; transform-origin: center; pointer-events: none; opacity: 0; filter: drop-shadow(0 15px 19px rgba(0,0,0,.36)); animation: welcome-cat-journey 25s cubic-bezier(.2,.75,.25,1) both; }
 .welcome-cat-intro img { position: absolute; inset: 0; width: 74px; height: 74px; object-fit: contain; }
 .welcome-cat-tail { transform-origin: 31.5% 68.5%; animation: pet-tail-sway .85s ease-in-out infinite; }
 .welcome-cat-body { z-index: 1; }
 .welcome-conversation { position: absolute !important; bottom: max(102px, calc(env(safe-area-inset-bottom) + 96px)); left: 22px; right: 22px; z-index: 5 !important; display: flex; justify-content: center; pointer-events: none; }
-.welcome-bubble { max-width: min(410px, 100%); margin: 0 auto; padding: 12px 17px; color: #fff; border: 1px solid rgba(255,255,255,.38); border-radius: 18px 18px 18px 5px; background: rgba(5,18,68,.84); box-shadow: 0 14px 36px rgba(0,0,0,.24), 0 0 22px rgba(115,163,255,.16); backdrop-filter: blur(14px); font-size: 13px; font-weight: 650; line-height: 1.45; text-align: center; animation: welcome-bubble-pop .3s cubic-bezier(.2,.8,.3,1.2) both; }
+.welcome-bubble { position: relative; max-width: min(410px, 100%); margin: 0 auto; padding: 15px 20px; color: #fff; border: 2px solid #ffe36a; border-radius: 26px; background: rgba(4,18,70,.96); box-shadow: 0 15px 38px rgba(0,0,0,.34), 0 0 25px rgba(255,224,88,.24); backdrop-filter: blur(14px); font-size: clamp(14px, 3.8vw, 16px); font-weight: 700; line-height: 1.5; text-align: center; text-shadow: 0 1px 2px rgba(0,0,0,.35); animation: welcome-bubble-pop .3s cubic-bezier(.2,.8,.3,1.2) both; }
+.welcome-bubble::before, .welcome-bubble::after { position: absolute; content: ''; border: 2px solid #ffe36a; border-radius: 50%; background: #09205f; }
+.welcome-bubble::before { top: -14px; right: 42px; width: 10px; height: 10px; }
+.welcome-bubble::after { top: -25px; right: 54px; width: 6px; height: 6px; }
 .welcome-splash .quote-loading-status { position: absolute; bottom: max(38px, calc(env(safe-area-inset-bottom) + 34px)); left: 50%; width: min(100% - 44px, 360px); transform: translateX(-50%); }
 .welcome-splash .quote-loading-track { position: absolute; bottom: max(23px, calc(env(safe-area-inset-bottom) + 18px)); left: 50%; width: min(100% - 44px, 360px); transform: translateX(-50%); }
 @keyframes welcome-cat-journey {
   0% { left: calc(100vw - 86px); top: calc(100dvh - 176px); transform: scale(.82) rotate(12deg); opacity: 0; }
   9% { opacity: 1; }
-  22% { left: calc(50vw - 37px); top: calc(50dvh - 97px); transform: scale(5) rotate(0deg); opacity: 1; }
-  86% { left: calc(50vw - 37px); top: calc(50dvh - 97px); transform: scale(5) rotate(0deg); opacity: 1; }
+  10% { left: calc(50vw - 37px); top: calc(50dvh - 97px); transform: scale(5) rotate(0deg); opacity: 1; }
+  92% { left: calc(50vw - 37px); top: calc(50dvh - 97px); transform: scale(5) rotate(0deg); opacity: 1; }
   98% { left: calc(100vw - 86px); top: calc(100dvh - 176px); transform: scale(1) rotate(-7deg); opacity: 1; }
   100% { left: calc(100vw - 86px); top: calc(100dvh - 176px); transform: scale(1) rotate(0deg); opacity: 0; }
 }
