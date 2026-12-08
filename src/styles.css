@@ -586,6 +586,31 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 .floating-assistant.professor-pet.dragging { cursor: grabbing; transition: none; }
 .floating-assistant.professor-pet.dragging:active { transform: none; }
 
+/* Give Professor Cat a little more presence and a gentle living idle motion. */
+.floating-assistant.professor-pet { width: 94px; height: 104px; }
+.floating-assistant.professor-pet img { width: 94px; height: 94px; animation: professor-pet-idle 3.4s ease-in-out infinite; transform-origin: 50% 82%; }
+.floating-assistant.professor-pet::before { animation: professor-pet-aura 3.4s ease-in-out infinite; }
+.floating-assistant.professor-pet.dragging img,
+.floating-assistant.professor-pet.dragging::before { animation: none; }
+@keyframes professor-pet-idle {
+  0%, 100% { transform: translateY(0) rotate(-1deg) scale(1); }
+  30% { transform: translateY(-3px) rotate(1.3deg) scale(1.015); }
+  62% { transform: translateY(0) rotate(-.7deg) scale(1); }
+  82% { transform: translateY(-1.5px) rotate(.6deg) scale(1.008); }
+}
+@keyframes professor-pet-aura {
+  0%, 100% { opacity: .72; transform: scale(.96); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@media (max-width: 600px) {
+  .floating-assistant.professor-pet { width: 84px; height: 94px; }
+  .floating-assistant.professor-pet img { width: 84px; height: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-assistant.professor-pet img,
+  .floating-assistant.professor-pet::before { animation: none; }
+}
+
 
 /* Keep the chat simple with a softer, theme-aware banner-inspired color palette. */
 .floating-assistant.expanded {
