@@ -593,10 +593,10 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 .floating-assistant.professor-pet.dragging img,
 .floating-assistant.professor-pet.dragging::before { animation: none; }
 @keyframes professor-pet-idle {
-  0%, 100% { transform: translateY(0) rotate(-1deg) scale(1); }
-  30% { transform: translateY(-3px) rotate(1.3deg) scale(1.015); }
-  62% { transform: translateY(0) rotate(-.7deg) scale(1); }
-  82% { transform: translateY(-1.5px) rotate(.6deg) scale(1.008); }
+  0%, 100% { transform: translateY(0) rotate(-1.8deg) scale(1); }
+  28% { transform: translateY(-7px) rotate(2.2deg) scale(1.055); }
+  58% { transform: translateY(0) rotate(-1.2deg) scale(1.005); }
+  82% { transform: translateY(-4px) rotate(1.4deg) scale(1.035); }
 }
 @keyframes professor-pet-aura {
   0%, 100% { opacity: .72; transform: scale(.96); }
@@ -771,11 +771,20 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 .floating-assistant.professor-pet .pet-cat-blink i:first-child { left: 28.8%; }
 .floating-assistant.professor-pet .pet-cat-blink i:last-child { left: 48.2%; animation-delay: .02s; }
 .floating-assistant.professor-pet.dragging .pet-character-stage { animation: none; }
-@keyframes pet-tail-sway { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(2.2deg); } 62% { transform: rotate(-1.1deg); } 82% { transform: rotate(1.2deg); } }
+@keyframes pet-tail-sway { 0%, 100% { transform: rotate(-1deg); } 28% { transform: rotate(8deg); } 57% { transform: rotate(-5deg); } 82% { transform: rotate(5deg); } }
 @keyframes cat-blink { 0%, 46%, 47.2%, 82%, 83.2%, 100% { transform: scaleY(0); } 46.6%, 46.85%, 82.6%, 82.85% { transform: scaleY(1); } }
-@keyframes cat-gaze { 0%, 16%, 26%, 100% { transform: translateX(0); } 19%, 23% { transform: translateX(-1px); } 58%, 70% { transform: translateX(1px); } }
+@keyframes cat-gaze { 0%, 16%, 26%, 100% { transform: translateX(0); } 19%, 23% { transform: translateX(-2px); } 58%, 70% { transform: translateX(2px); } }
 .floating-assistant.professor-pet.dragging .pet-tail-layer,
 .floating-assistant.professor-pet.dragging .pet-cat-blink i,
 .floating-assistant.professor-pet.dragging .pet-cat-gaze i { animation-play-state: paused; }
 @media (max-width: 600px) { .floating-assistant.professor-pet .pet-character-stage, .floating-assistant.professor-pet .pet-image, .floating-assistant.professor-pet .pet-tail-layer { width: 84px; height: 84px; } .floating-assistant.professor-pet .pet-character { font-size: 51px; } }
-@media (prefers-reduced-motion: reduce) { .floating-assistant.professor-pet .pet-character-stage, .floating-assistant.professor-pet .pet-tail-layer, .floating-assistant.professor-pet .pet-cat-blink i, .floating-assistant.professor-pet .pet-cat-gaze i, .pet-customize-dialog { animation: none; } }
+@keyframes professor-pet-idle-reduced { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes pet-tail-sway-reduced { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes cat-gaze-reduced { 0%, 20%, 45%, 100% { transform: translateX(0); } 28%, 36% { transform: translateX(-1px); } 65%, 78% { transform: translateX(1px); } }
+@media (prefers-reduced-motion: reduce) {
+  .floating-assistant.professor-pet .pet-character-stage { animation: professor-pet-idle-reduced 6s ease-in-out infinite; }
+  .floating-assistant.professor-pet .pet-tail-layer { animation: pet-tail-sway-reduced 8s ease-in-out infinite; }
+  .floating-assistant.professor-pet .pet-cat-blink i { animation-duration: 9s; }
+  .floating-assistant.professor-pet .pet-cat-gaze i { animation: cat-gaze-reduced 9s ease-in-out infinite; }
+  .pet-customize-dialog { animation: none; }
+}
