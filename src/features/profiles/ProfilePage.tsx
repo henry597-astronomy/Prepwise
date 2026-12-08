@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Moon, Sun, X, LogOut, Check, Sparkles, ChevronRight } from 'lucide-react';
+import { Moon, Sun, X, LogOut, Check, ChevronRight } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate } from 'react-router-dom';
 import { db } from '@/db/schema';
-import { PET_ACCESSORIES, PET_AVATARS, PET_OUTFITS, PET_THEMES, type PetAccessory, type PetAvatar, type PetOutfit, type PetTheme } from '@/components/petPreferences';
+import { PET_AVATARS, PET_THEMES, type PetAvatar, type PetTheme } from '@/components/petPreferences';
 
 type Props = {
   theme: 'dark' | 'light';
@@ -11,22 +11,16 @@ type Props = {
   onLogout: () => void;
   petAvatar: PetAvatar;
   petTheme: PetTheme;
-  petAccessory: PetAccessory;
-  petOutfit: PetOutfit;
   onPetAvatarChange: (avatar: PetAvatar) => void;
   onPetThemeChange: (theme: PetTheme) => void;
-  onPetAccessoryChange: (accessory: PetAccessory) => void;
-  onPetOutfitChange: (outfit: PetOutfit) => void;
 };
 
-export function ProfilePage({ theme, onThemeChange, onLogout, petAvatar, petTheme, petAccessory, petOutfit, onPetAvatarChange, onPetThemeChange, onPetAccessoryChange, onPetOutfitChange }: Props) {
+export function ProfilePage({ theme, onThemeChange, onLogout, petAvatar, petTheme, onPetAvatarChange, onPetThemeChange }: Props) {
   const navigate = useNavigate();
   const profile = useLiveQuery(() => db.profiles.get('local-demo'), [], undefined);
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const displayName = profile?.displayName ?? 'Student';
   const selectedAvatar = PET_AVATARS.find((option) => option.id === petAvatar) ?? PET_AVATARS[0];
-  const selectedAccessory = PET_ACCESSORIES.find((option) => option.id === petAccessory) ?? PET_ACCESSORIES[0];
-  const selectedOutfit = PET_OUTFITS.find((option) => option.id === petOutfit) ?? PET_OUTFITS[0];
 
   useEffect(() => {
     if (!customizeOpen) return;
@@ -44,8 +38,8 @@ export function ProfilePage({ theme, onThemeChange, onLogout, petAvatar, petThem
     <section className="profile-panel pet-customization">
       <div className="panel-heading"><div><strong>AI pet</strong><p>Make your floating study buddy your own.</p></div></div>
       <button type="button" className="customize-pet-button" onClick={() => setCustomizeOpen(true)}>
-        <span className={`customize-pet-preview pet-theme-${petTheme}`} aria-hidden="true">{petAvatar === 'cat' ? <img src="/icons/assistant-professor-cat.png" alt="" /> : selectedAvatar.emoji}<span className="customize-pet-preview-badge">{selectedAccessory.emoji || selectedOutfit.emoji || <Sparkles size={13} />}</span></span>
-        <span className="customize-pet-copy"><strong>Customize AI pet</strong><small>{selectedAvatar.label}{selectedAccessory.id !== 'none' ? ` · ${selectedAccessory.label}` : ''}{selectedOutfit.id !== 'none' ? ` · ${selectedOutfit.label}` : ''}</small></span>
+        <span className={`customize-pet-preview pet-theme-${petTheme}`} aria-hidden="true">{petAvatar === 'cat' ? <img src="/icons/assistant-professor-cat.png" alt="" /> : selectedAvatar.emoji}</span>
+        <span className="customize-pet-copy"><strong>Customize AI pet</strong><small>{selectedAvatar.label} · {PET_THEMES.find((option) => option.id === petTheme)?.label} aura</small></span>
         <ChevronRight size={18} aria-hidden="true" />
       </button>
     </section>
@@ -69,14 +63,6 @@ export function ProfilePage({ theme, onThemeChange, onLogout, petAvatar, petThem
           {PET_THEMES.map((option) => <button key={option.id} type="button" className={`pet-theme-option pet-theme-${option.id}${petTheme === option.id ? ' active' : ''}`} aria-label={`${option.label} aura`} aria-pressed={petTheme === option.id} onClick={() => onPetThemeChange(option.id)}>
             <span style={{ background: option.color }} />{petTheme === option.id && <Check size={13} />}
           </button>)}
-        </div>
-        <p className="pet-customize-section-label">Accessories</p>
-        <div className="pet-style-options" role="group" aria-label="AI pet accessory">
-          {PET_ACCESSORIES.map((option) => <button key={option.id} type="button" className={`pet-style-option${petAccessory === option.id ? ' active' : ''}`} aria-pressed={petAccessory === option.id} onClick={() => onPetAccessoryChange(option.id)}><span className="pet-style-emoji">{option.emoji || '—'}</span><span>{option.label}</span>{petAccessory === option.id && <Check size={13} />}</button>)}
-        </div>
-        <p className="pet-customize-section-label">Clothing</p>
-        <div className="pet-style-options" role="group" aria-label="AI pet clothing">
-          {PET_OUTFITS.map((option) => <button key={option.id} type="button" className={`pet-style-option${petOutfit === option.id ? ' active' : ''}`} aria-pressed={petOutfit === option.id} onClick={() => onPetOutfitChange(option.id)}><span className="pet-style-emoji">{option.emoji || '—'}</span><span>{option.label}</span>{petOutfit === option.id && <Check size={13} />}</button>)}
         </div>
       </div>
     </section>

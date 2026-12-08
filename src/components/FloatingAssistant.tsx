@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { Send, Sparkles, X } from 'lucide-react';
-import { PET_ACCESSORIES, PET_AVATARS, PET_OUTFITS, type PetAccessory, type PetAvatar, type PetOutfit, type PetTheme } from './petPreferences';
+import { PET_AVATARS, type PetAvatar, type PetTheme } from './petPreferences';
 
 type PetPosition = { left: number; top: number };
 type DragState = PetPosition & {
@@ -31,9 +31,9 @@ async function askOnline(question: string) {
   return result.answer;
 }
 
-type FloatingAssistantProps = { petAvatar: PetAvatar; petTheme: PetTheme; petAccessory: PetAccessory; petOutfit: PetOutfit };
+type FloatingAssistantProps = { petAvatar: PetAvatar; petTheme: PetTheme };
 
-export function FloatingAssistant({ petAvatar, petTheme, petAccessory, petOutfit }: FloatingAssistantProps) {
+export function FloatingAssistant({ petAvatar, petTheme }: FloatingAssistantProps) {
   const [expanded, setExpanded] = useState(false);
   const [position, setPosition] = useState<PetPosition | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -146,22 +146,23 @@ export function FloatingAssistant({ petAvatar, petTheme, petAccessory, petOutfit
     ? { left: position.left, top: position.top, right: 'auto' as const, bottom: 'auto' as const }
     : { bottom: 92 };
   const avatar = PET_AVATARS.find((option) => option.id === petAvatar) ?? PET_AVATARS[0];
-  const accessory = PET_ACCESSORIES.find((option) => option.id === petAccessory) ?? PET_ACCESSORIES[0];
-  const outfit = PET_OUTFITS.find((option) => option.id === petOutfit) ?? PET_OUTFITS[0];
 
   return <button
-    className={`floating-assistant collapsed professor-pet pet-theme-${petTheme} pet-avatar-${petAvatar} pet-accessory-${petAccessory} pet-outfit-${petOutfit}${isDragging ? ' dragging' : ''}`}
+    className={`floating-assistant collapsed professor-pet pet-theme-${petTheme} pet-avatar-${petAvatar}${isDragging ? ' dragging' : ''}`}
     style={petStyle}
     onPointerDown={beginDrag}
     onPointerUp={finishDrag}
     onPointerCancel={finishDrag}
-    aria-label={`Open Prepwise AI ${avatar.label.toLowerCase()} assistant${accessory.id !== 'none' ? ` wearing ${accessory.label.toLowerCase()}` : ''}${outfit.id !== 'none' ? ` in a ${outfit.label.toLowerCase()}` : ''}`}
+    aria-label={`Open Prepwise AI ${avatar.label.toLowerCase()} assistant`}
   ><span className="pet-character-stage" aria-hidden="true">
       {petAvatar === 'cat'
-        ? <img className="pet-image" src="/icons/assistant-professor-cat.png" alt="" />
+        ? <>
+            <img className="pet-tail-layer" src="/icons/assistant-professor-cat-tail.png" alt="" draggable="false" />
+            <img className="pet-image cat-body-image" src="/icons/assistant-professor-cat-body.png" alt="" draggable="false" />
+            <span className="pet-cat-gaze"><i /><i /></span>
+            <span className="pet-cat-blink"><i /><i /></span>
+          </>
         : <span className="pet-character">{avatar.emoji}</span>}
-      {accessory.emoji && <span className="pet-accessory-overlay">{accessory.emoji}</span>}
-      {outfit.emoji && <span className="pet-outfit-overlay">{outfit.emoji}</span>}
     </span>
   </button>;
 }
