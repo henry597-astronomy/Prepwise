@@ -664,3 +664,28 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 @media (prefers-reduced-motion: reduce) {
   .floating-assistant.expanded { animation: none; background-position: 50% 50%; }
 }
+
+/* Compact spacing and keep practice/exam text legible in both themes. */
+.practice-page { margin-top: -28px; }
+.practice-page .practice-top-back { margin-top: 0; }
+.practice-page .practice-header { margin-top: 14px; }
+.practice-mode-chooser { margin-top: -28px; }
+.practice-mode-chooser > .inner-header { margin: 12px 0 16px; }
+.practice-mode-grid { display: grid; gap: 11px; }
+.practice-mode-card { display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-template-rows: auto auto auto; align-items: start; gap: 7px 12px; width: 100%; padding: 16px; color: var(--text); border: 1px solid rgba(255,255,255,.12); border-radius: 17px; background: linear-gradient(145deg, #171f3c, #11182f); text-align: left; box-shadow: 0 10px 24px rgba(0,0,0,.12); transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+.practice-mode-card:hover { transform: translateY(-2px); border-color: rgba(142,98,255,.55); background: linear-gradient(145deg, #1b2445, #151d37); }
+.practice-mode-card > .practice-mode-icon { grid-column: 1; grid-row: 1 / span 3; display: grid; place-items: center; width: 40px; height: 40px; color: #cbbdff; border: 1px solid rgba(142,98,255,.24); border-radius: 12px; background: rgba(121,81,245,.16); }
+.practice-mode-card > strong { grid-column: 2; align-self: center; font-family: 'Space Grotesk', sans-serif; font-size: 16px; line-height: 1.25; }
+.practice-mode-card > p { grid-column: 2; margin: 0; color: #b5bfd8; font-size: 12px; line-height: 1.5; }
+.practice-mode-card > .practice-category-cta { grid-column: 2; margin-top: 2px; }
+[data-theme='light'] .practice-mode-card { color: #202744; border-color: rgba(32,43,77,.14); background: #fff; box-shadow: 0 8px 22px rgba(30,41,70,.08); }
+[data-theme='light'] .practice-mode-card:hover { background: #f8f7ff; }
+[data-theme='light'] .practice-mode-card > p { color: #58647d; }
+[data-theme='light'] .practice-mode-card > .practice-mode-icon { color: #4f3a8c; border-color: rgba(79,58,140,.15); background: #eee9ff; }
+[data-theme='light'] .question-meta { color: #5f3acb; }
+[data-theme='light'] .practice-page .timer-pill { color: #7d4500; border-color: rgba(157,92,14,.24); background: #fff2dc; }
+[data-theme='light'] .practice-progress .progress-track { background: #e2e6ef; }
+[data-theme='light'] .option-letter { color: #4f3a8c; background: #eee9ff; }
+[data-theme='light'] .explanation.correct { color: #075d49; border-color: rgba(7,93,73,.18); background: #e9f8f2; }
+[data-theme='light'] .explanation.incorrect { color: #9b3524; border-color: rgba(155,53,36,.18); background: #fff0eb; }
+[data-theme='light'] .practice-page .save-note { color: #58647d; }
