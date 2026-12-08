@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Moon, Sun, X, LogOut, Check, ChevronRight } from 'lucide-react';
+import { Bookmark, Moon, Sun, X, LogOut, Check, ChevronRight } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useNavigate } from 'react-router-dom';
-import { db } from '@/db/schema';
+import { db, toggleBookmark, type Bookmark as BookmarkRecord, type Exam, type Question, type Subject } from '@/db/schema';
 import { PET_AVATARS, PET_THEMES, type PetAvatar, type PetTheme } from '@/components/petPreferences';
 
 type Props = {
@@ -14,10 +14,22 @@ type Props = {
   onPetAvatarChange: (avatar: PetAvatar) => void;
   onPetThemeChange: (theme: PetTheme) => void;
 };
+type SavedQuestion = { bookmark: BookmarkRecord; question: Question; exam?: Exam; subject?: Subject };
 
 export function ProfilePage({ theme, onThemeChange, onLogout, petAvatar, petTheme, onPetAvatarChange, onPetThemeChange }: Props) {
   const navigate = useNavigate();
   const profile = useLiveQuery(() => db.profiles.get('local-demo'), [], undefined);
+  const savedQuestions = useLiveQuery(async () => {
+    const records = await db.bookmarks.where('profileId').equals('local-demo').sortBy('createdAt');
+    const rows = await Promise.all(records.map(async (bookmark): Promise<SavedQuestion | null> => {
+      const question = await db.questions.get(bookmark.questionId);
+      if (!question) return null;
+      const exam = await db.exams.get(question.examId);
+      const subject = exam ? await db.subjects.get(exam.subjectId) : undefined;
+      return { bookmark, question, exam, subject };
+    }));
+    return rows.filter((row): row is SavedQuestion => row !== null).reverse();
+  }, [], [] as SavedQuestion[]) ?? [];
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const displayName = profile?.displayName ?? 'Student';
   const selectedAvatar = PET_AVATARS.find((option) => option.id === petAvatar) ?? PET_AVATARS[0];
@@ -35,6 +47,15 @@ export function ProfilePage({ theme, onThemeChange, onLogout, petAvatar, petThem
     <header className="drawer-header"><div><p className="eyebrow">Your account</p><h1>Profile</h1></div><button className="icon-button subtle" aria-label="Close profile" onClick={() => navigate('/')}><X size={20} /></button></header>
     <section className="profile-hero"><div className="profile-avatar">{displayName.charAt(0)}</div><h2>{displayName}</h2></section>
     <section className="profile-panel"><div className="panel-heading"><div><strong>Appearance</strong><p>Choose how Prepwise looks on this device.</p></div></div><div className="theme-toggle" role="group" aria-label="Theme"><button className={theme === 'light' ? 'theme-option active' : 'theme-option'} onClick={() => onThemeChange('light')}><Sun size={16} /> Light</button><button className={theme === 'dark' ? 'theme-option active' : 'theme-option'} onClick={() => onThemeChange('dark')}><Moon size={16} /> Dark</button></div></section>
+    <section className="profile-panel profile-bookmark-panel">
+      <div className="panel-heading"><Bookmark size={17} /><div><strong>Saved questions</strong><p>{savedQuestions.length ? 'Pick up where you left off.' : 'Bookmark a question while practicing to keep it here.'}</p></div><span className="profile-bookmark-count">{savedQuestions.length}</span></div>
+      {savedQuestions.length ? <div className="profile-bookmark-list">{savedQuestions.map(({ bookmark, question, exam, subject }) => <div className="profile-bookmark-row" key={bookmark.id}>
+        <button type="button" className="profile-bookmark-open" onClick={() => exam && navigate(`/practice?exam=${encodeURIComponent(exam.id)}&mode=practice&question=${encodeURIComponent(question.id)}`)} disabled={!exam}>
+          <strong>{question.prompt}</strong><small>{subject?.shortName ?? 'Question'}{exam ? ` · ${exam.year}` : ''} · Q{question.order}</small>
+        </button>
+        <button type="button" className="profile-bookmark-remove" aria-label={`Remove bookmark for question ${question.order}`} onClick={() => void toggleBookmark('local-demo', question.id)}><X size={16} /></button>
+      </div>)}</div> : <p className="profile-bookmark-empty">No bookmarks yet.</p>}
+    </section>
     <section className="profile-panel pet-customization">
       <div className="panel-heading"><div><strong>AI pet</strong><p>Make your floating study buddy your own.</p></div></div>
       <button type="button" className="customize-pet-button" onClick={() => setCustomizeOpen(true)}>

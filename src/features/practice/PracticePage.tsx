@@ -61,6 +61,7 @@ export function PracticePage() {
   const subjects = useLiveQuery(() => db.subjects.toArray(), [], []) ?? [];
   const exams = useLiveQuery(() => db.exams.toArray(), [], []) ?? [];
   const requestedExamId = searchParams.get('exam');
+  const requestedQuestionId = searchParams.get('question');
   const sessionMode: SessionMode = searchParams.get('mode') === 'exam' ? 'exam' : 'practice';
   const selectedExam = exams.find((exam) => exam.id === requestedExamId);
   const selectedSubject = subjects.find((subject) => subject.id === selectedExam?.subjectId);
@@ -77,6 +78,12 @@ export function PracticePage() {
   const answeredCount = savedResponses.length;
   const currentResponse = savedResponses.find((response) => response.questionId === current?.id);
   const bookmarked = useLiveQuery(() => current ? db.bookmarks.get(`bookmark:local-demo:${current.id}`) : Promise.resolve(undefined), [current?.id], undefined);
+
+  useEffect(() => {
+    if (!requestedQuestionId || !questions.length) return;
+    const requestedIndex = questions.findIndex((question) => question.id === requestedQuestionId);
+    if (requestedIndex >= 0) setCurrentIndex(requestedIndex);
+  }, [requestedQuestionId, questions]);
 
   useEffect(() => {
     const response = savedResponses.find((item) => item.questionId === current?.id);

@@ -3,16 +3,8 @@ import { BookOpenCheck, Lightbulb, Target } from 'lucide-react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/db/schema';
 
-const quotes = [
-  ['Albert Einstein', 'The important thing is not to stop questioning.'],
-  ['Thomas Edison', 'Our greatest weakness lies in giving up. The most certain way to succeed is always to try just one more time.'],
-  ['Maya Angelou', 'You can’t use up creativity. The more you use, the more you have.'],
-  ['Nelson Mandela', 'It always seems impossible until it’s done.'],
-  ['Confucius', 'It does not matter how slowly you go as long as you do not stop.'],
-];
-
-let quoteShownThisAppSession = false;
-const QUOTE_SPLASH_DURATION_MS = 16_000;
+let welcomeShownThisAppSession = false;
+const WELCOME_DURATION_MS = 5_200;
 
 export function DashboardPage() {
   const profile = useLiveQuery(() => db.profiles.get('local-demo'), [], undefined);
@@ -20,29 +12,28 @@ export function DashboardPage() {
   const attemptRows = attempts ?? [];
   const displayName = String(profile?.displayName ?? 'Student');
   const [activeWidget, setActiveWidget] = useState(0);
-  const [quote] = useState(() => quotes[Math.floor(Math.random() * quotes.length)]);
   const [loadingProgress, setLoadingProgress] = useState(0);
-  const [showQuote, setShowQuote] = useState(() => {
-    if (quoteShownThisAppSession) return false;
-    quoteShownThisAppSession = true;
+  const [showWelcome, setShowWelcome] = useState(() => {
+    if (welcomeShownThisAppSession) return false;
+    welcomeShownThisAppSession = true;
     return true;
   });
 
   useEffect(() => {
-    if (!showQuote) return;
-    const timer = window.setTimeout(() => setShowQuote(false), QUOTE_SPLASH_DURATION_MS);
+    if (!showWelcome) return;
+    const timer = window.setTimeout(() => setShowWelcome(false), WELCOME_DURATION_MS);
     return () => window.clearTimeout(timer);
-  }, [showQuote]);
+  }, [showWelcome]);
 
   useEffect(() => {
-    if (!showQuote) return;
+    if (!showWelcome) return;
     const startedAt = performance.now();
     const timer = window.setInterval(() => {
       const elapsed = performance.now() - startedAt;
-      setLoadingProgress(Math.min(100, Math.round((elapsed / QUOTE_SPLASH_DURATION_MS) * 100)));
+      setLoadingProgress(Math.min(100, Math.round((elapsed / WELCOME_DURATION_MS) * 100)));
     }, 100);
     return () => window.clearInterval(timer);
-  }, [showQuote]);
+  }, [showWelcome]);
 
   useEffect(() => {
     const timer = window.setInterval(() => setActiveWidget((value) => (value + 1) % 3), 5200);
@@ -56,7 +47,13 @@ export function DashboardPage() {
   ];
   const WidgetIcon = widgets[activeWidget].icon;
 
-  if (showQuote) return <div className="quote-splash quote-loading" role="status" aria-busy="true"><img className="quote-splash-logo" src="/icons/intetance-logo-192.png" alt="Intetance Exam Preparation" /><p className="eyebrow">Today’s thought</p><blockquote>“{quote[1]}”</blockquote><cite>— {quote[0]}</cite><div className="quote-loading-space" /><div className="quote-loading-status"><span>Preparing your study space…</span><strong>{loadingProgress}%</strong></div><div className="quote-loading-track" aria-hidden="true"><div style={{ width: `${loadingProgress}%` }} /></div></div>;
+  if (showWelcome) return <div className="quote-splash quote-loading welcome-splash" role="status" aria-busy="true">
+    <div className="welcome-brand"><img className="quote-splash-logo" src="/icons/intetance-logo-192.png" alt="" /><span>Prepwise<span>.</span></span></div>
+    <div className="welcome-cat-intro" aria-hidden="true"><img className="welcome-cat-tail" src="/icons/assistant-professor-cat-tail.png" alt="" /><img className="welcome-cat-body" src="/icons/assistant-professor-cat-body.png" alt="" /></div>
+    <div className="welcome-copy"><p className="eyebrow">Hey, {displayName}!</p><h1>Welcome to Prepwise.</h1><p>I’m your study buddy. I’m here to help you learn, practice, and reach your goals.</p></div>
+    <div className="quote-loading-status"><span>Your study buddy is here…</span><strong>{loadingProgress}%</strong></div>
+    <div className="quote-loading-track" aria-hidden="true"><div style={{ width: `${loadingProgress}%` }} /></div>
+  </div>;
 
   return <div className="page dashboard-page">
     <header className="topbar"><div className="wordmark"><img src="/icons/intetance-logo-192.png" alt="" />Prepwise<span>.</span></div><span className="home-label">Home</span></header>
