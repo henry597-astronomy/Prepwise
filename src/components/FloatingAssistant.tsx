@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { Send, Sparkles, X } from 'lucide-react';
+import { PET_AVATARS, type PetAvatar, type PetTheme } from './petPreferences';
 
 type PetPosition = { left: number; top: number };
 type DragState = PetPosition & {
@@ -30,7 +31,9 @@ async function askOnline(question: string) {
   return result.answer;
 }
 
-export function FloatingAssistant() {
+type FloatingAssistantProps = { petAvatar: PetAvatar; petTheme: PetTheme };
+
+export function FloatingAssistant({ petAvatar, petTheme }: FloatingAssistantProps) {
   const [expanded, setExpanded] = useState(false);
   const [position, setPosition] = useState<PetPosition | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -142,13 +145,17 @@ export function FloatingAssistant() {
   const petStyle = position
     ? { left: position.left, top: position.top, right: 'auto' as const, bottom: 'auto' as const }
     : { bottom: 92 };
+  const avatar = PET_AVATARS.find((option) => option.id === petAvatar) ?? PET_AVATARS[0];
 
   return <button
-    className={`floating-assistant collapsed professor-pet${isDragging ? ' dragging' : ''}`}
+    className={`floating-assistant collapsed professor-pet pet-theme-${petTheme} pet-avatar-${petAvatar}${isDragging ? ' dragging' : ''}`}
     style={petStyle}
     onPointerDown={beginDrag}
     onPointerUp={finishDrag}
     onPointerCancel={finishDrag}
-    aria-label="Open Prepwise AI professor assistant"
-  ><img src="/icons/assistant-professor-cat.png" alt="Professor cat AI assistant" /></button>;
+    aria-label={`Open Prepwise AI ${avatar.label.toLowerCase()} assistant`}
+  >{petAvatar === 'cat'
+      ? <img src="/icons/assistant-professor-cat.png" alt="Professor cat AI assistant" />
+      : <span className="pet-character" role="img" aria-label={avatar.label}>{avatar.emoji}</span>}
+  </button>;
 }

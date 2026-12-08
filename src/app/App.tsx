@@ -7,25 +7,39 @@ import { PracticePage } from '@/features/practice/PracticePage';
 import { ProfilePage } from '@/features/profiles/ProfilePage';
 import { AuthPage, clearLocalSession, hasLocalSession } from '@/features/auth/AuthPage';
 import { FloatingAssistant } from '@/components/FloatingAssistant';
+import { isPetAvatar, isPetTheme, type PetAvatar, type PetTheme } from '@/components/petPreferences';
 import { ResourcesPage } from '@/features/resources/ResourcesPage';
 
-function Shell({ onLogout }: { onLogout: () => void }) {
+type PetPreferences = { petAvatar: PetAvatar; petTheme: PetTheme; onPetAvatarChange: (avatar: PetAvatar) => void; onPetThemeChange: (theme: PetTheme) => void };
+
+function Shell({ onLogout, petAvatar, petTheme }: { onLogout: () => void; petAvatar: PetAvatar; petTheme: PetTheme }) {
   return <div className="app-frame">
     <div className="app-glow" aria-hidden="true" />
     <main className="app-main"><AppErrorBoundary><Outlet context={{ onLogout }} /></AppErrorBoundary></main>
     <BottomNav />
-    <FloatingAssistant />
+    <FloatingAssistant petAvatar={petAvatar} petTheme={petTheme} />
   </div>;
 }
 
 export default function App() {
   const [authenticated, setAuthenticated] = useState(hasLocalSession);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('prepwise-theme') as 'dark' | 'light') ?? 'dark');
+  const [petAvatar, setPetAvatar] = useState<PetAvatar>(() => {
+    const stored = localStorage.getItem('prepwise-pet-avatar');
+    return isPetAvatar(stored) ? stored : 'cat';
+  });
+  const [petTheme, setPetTheme] = useState<PetTheme>(() => {
+    const stored = localStorage.getItem('prepwise-pet-theme');
+    return isPetTheme(stored) ? stored : 'violet';
+  });
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('prepwise-theme', theme);
   }, [theme]);
+
+  useEffect(() => { localStorage.setItem('prepwise-pet-avatar', petAvatar); }, [petAvatar]);
+  useEffect(() => { localStorage.setItem('prepwise-pet-theme', petTheme); }, [petTheme]);
 
   if (!authenticated) return <AuthPage onAuthenticated={() => setAuthenticated(true)} />;
 
@@ -34,13 +48,15 @@ export default function App() {
     setAuthenticated(false);
   }
 
+  const petPreferences: PetPreferences = { petAvatar, petTheme, onPetAvatarChange: setPetAvatar, onPetThemeChange: setPetTheme };
+
   return <BrowserRouter>
     <Routes>
-      <Route element={<Shell onLogout={logout} />}>
+      <Route element={<Shell onLogout={logout} petAvatar={petAvatar} petTheme={petTheme} />}>
         <Route path="/" element={<DashboardPage />} />
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/exams" element={<ResourcesPage />} />
-        <Route path="/profile" element={<ProfilePage theme={theme} onThemeChange={setTheme} onLogout={logout} />} />
+        <Route path="/profile" element={<ProfilePage theme={theme} onThemeChange={setTheme} onLogout={logout} {...petPreferences} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
