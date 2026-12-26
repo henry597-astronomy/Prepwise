@@ -191,7 +191,7 @@ h1, h2, p { margin-top: 0; }
 body:has(.quote-loading) .bottom-nav, body:has(.quote-loading) .floating-assistant { display: none !important; }
 
 /* Supplied Intetance app logo */
-.auth-brand { display: flex; align-items: center; gap: 10px; }.auth-brand img { width: 44px; height: 44px; object-fit: cover; border-radius: 12px; }.wordmark { display: inline-flex; align-items: center; gap: 7px; }.wordmark img { width: 29px; height: 29px; object-fit: cover; border-radius: 8px; }.quote-splash-logo { width: 112px; height: 112px; margin-bottom: 22px; object-fit: cover; border: 2px solid rgba(255,255,255,.3); border-radius: 27px; box-shadow: 0 15px 40px rgba(0,0,0,.32); }
+.auth-brand { display: flex; align-items: center; gap: 10px; }.auth-brand img { width: 44px; height: 44px; object-fit: contain; border-radius: 12px; }.wordmark { display: inline-flex; align-items: center; gap: 7px; }.wordmark img { width: 29px; height: 29px; object-fit: contain; border-radius: 8px; }.quote-splash-logo { width: 112px; height: 112px; margin-bottom: 22px; object-fit: contain; border: 2px solid rgba(255,255,255,.3); border-radius: 27px; box-shadow: 0 15px 40px rgba(0,0,0,.32); }
 
 /* Cold-start loader feedback and pull-to-refresh protection */
 html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; user-select: none; }.quote-loading-space { height: 34px; }.quote-loading-status { display: flex; justify-content: space-between; width: min(100%, 360px); color: rgba(255,255,255,.7); font-size: 11px; }.quote-loading-status strong { color: #fff; font-variant-numeric: tabular-nums; }.quote-loading-track { width: min(100%, 360px); height: 7px; margin-top: 9px; overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: 99px; background: rgba(255,255,255,.12); }.quote-loading-track div { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ffd35a, #fff0aa); box-shadow: 0 0 14px rgba(255,211,90,.45); transition: width .1s linear; }
@@ -757,10 +757,7 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 .floating-assistant.professor-pet.pet-theme-sunset::before { background: radial-gradient(circle, rgba(242,138,100,.82), rgba(181,76,68,.2) 68%, transparent 72%); }
 .floating-assistant.professor-pet.pet-theme-mint::before { background: radial-gradient(circle, rgba(67,201,154,.82), rgba(30,132,112,.2) 68%, transparent 72%); }
 .floating-assistant.professor-pet .pet-character-stage { position: relative; z-index: 1; display: grid; place-items: center; width: 94px; height: 94px; filter: drop-shadow(0 7px 7px rgba(0,0,0,.22)); animation: professor-pet-idle 3.4s ease-in-out infinite; transform-origin: 50% 82%; }
-.floating-assistant.professor-pet .pet-image,
-.floating-assistant.professor-pet .pet-tail-layer { position: absolute; inset: 0; width: 94px; height: 94px; object-fit: contain; pointer-events: none; }
-.floating-assistant.professor-pet .pet-tail-layer { z-index: 1; transform-origin: 31.5% 68.5%; animation: pet-tail-sway 4.2s ease-in-out infinite; }
-.floating-assistant.professor-pet .pet-image { z-index: 2; animation: none; }
+.floating-assistant.professor-pet .pet-image { position: absolute; inset: 0; z-index: 2; width: 94px; height: 94px; object-fit: contain; pointer-events: none; animation: none; }
 .floating-assistant.professor-pet .pet-character { display: grid; place-items: center; width: 100%; height: 100%; font-size: 57px; line-height: 1; }
 .floating-assistant.professor-pet .pet-cat-gaze,
 .floating-assistant.professor-pet .pet-cat-blink { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
@@ -771,19 +768,15 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 .floating-assistant.professor-pet .pet-cat-blink i:first-child { left: 28.8%; }
 .floating-assistant.professor-pet .pet-cat-blink i:last-child { left: 48.2%; animation-delay: .02s; }
 .floating-assistant.professor-pet.dragging .pet-character-stage { animation: none; }
-@keyframes pet-tail-sway { 0%, 100% { transform: rotate(-1deg); } 28% { transform: rotate(8deg); } 57% { transform: rotate(-5deg); } 82% { transform: rotate(5deg); } }
 @keyframes cat-blink { 0%, 46%, 47.2%, 82%, 83.2%, 100% { transform: scaleY(0); } 46.6%, 46.85%, 82.6%, 82.85% { transform: scaleY(1); } }
 @keyframes cat-gaze { 0%, 16%, 26%, 100% { transform: translateX(0); } 19%, 23% { transform: translateX(-2px); } 58%, 70% { transform: translateX(2px); } }
-.floating-assistant.professor-pet.dragging .pet-tail-layer,
 .floating-assistant.professor-pet.dragging .pet-cat-blink i,
 .floating-assistant.professor-pet.dragging .pet-cat-gaze i { animation-play-state: paused; }
-@media (max-width: 600px) { .floating-assistant.professor-pet .pet-character-stage, .floating-assistant.professor-pet .pet-image, .floating-assistant.professor-pet .pet-tail-layer { width: 84px; height: 84px; } .floating-assistant.professor-pet .pet-character { font-size: 51px; } }
+@media (max-width: 600px) { .floating-assistant.professor-pet .pet-character-stage, .floating-assistant.professor-pet .pet-image { width: 84px; height: 84px; } .floating-assistant.professor-pet .pet-character { font-size: 51px; } }
 @keyframes professor-pet-idle-reduced { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-@keyframes pet-tail-sway-reduced { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 @keyframes cat-gaze-reduced { 0%, 20%, 45%, 100% { transform: translateX(0); } 28%, 36% { transform: translateX(-1px); } 65%, 78% { transform: translateX(1px); } }
 @media (prefers-reduced-motion: reduce) {
   .floating-assistant.professor-pet .pet-character-stage { animation: professor-pet-idle-reduced 6s ease-in-out infinite; }
-  .floating-assistant.professor-pet .pet-tail-layer { animation: pet-tail-sway-reduced 8s ease-in-out infinite; }
   .floating-assistant.professor-pet .pet-cat-blink i { animation-duration: 9s; }
   .floating-assistant.professor-pet .pet-cat-gaze i { animation: cat-gaze-reduced 9s ease-in-out infinite; }
   .pet-customize-dialog { animation: none; }
@@ -797,8 +790,8 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 .quote-splash-logo { width: 54px; height: 54px; margin: 0; padding: 5px; object-fit: contain; background: #fff; border: 2px solid rgba(255,255,255,.76); border-radius: 16px; box-shadow: 0 10px 26px rgba(0,0,0,.28); }
 .welcome-cat-intro { position: fixed !important; z-index: 3 !important; left: calc(100vw - 86px); top: calc(100dvh - 176px); width: 74px; height: 74px; transform-origin: center; pointer-events: none; opacity: 0; filter: drop-shadow(0 15px 19px rgba(0,0,0,.36)); animation: welcome-cat-journey 25s cubic-bezier(.2,.75,.25,1) both; }
 .welcome-cat-intro img { position: absolute; inset: 0; width: 74px; height: 74px; object-fit: contain; }
-.welcome-cat-tail { transform-origin: 31.5% 68.5%; animation: pet-tail-sway .85s ease-in-out infinite; }
-.welcome-cat-body { z-index: 1; }
+.welcome-cat { z-index: 1; transform-origin: 50% 82%; animation: welcome-cat-sway 3.2s ease-in-out infinite; }
+@keyframes welcome-cat-sway { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-2px) rotate(1.5deg); } }
 .welcome-conversation { position: absolute !important; bottom: max(102px, calc(env(safe-area-inset-bottom) + 96px)); left: 22px; right: 22px; z-index: 5 !important; display: flex; justify-content: center; pointer-events: none; }
 .welcome-bubble { position: relative; max-width: min(410px, 100%); margin: 0 auto; padding: 15px 20px; color: #fff; border: 2px solid #ffe36a; border-radius: 26px; background: rgba(4,18,70,.96); box-shadow: 0 15px 38px rgba(0,0,0,.34), 0 0 25px rgba(255,224,88,.24); backdrop-filter: blur(14px); font-size: clamp(14px, 3.8vw, 16px); font-weight: 700; line-height: 1.5; text-align: center; text-shadow: 0 1px 2px rgba(0,0,0,.35); animation: welcome-bubble-pop .3s cubic-bezier(.2,.8,.3,1.2) both; }
 .welcome-bubble::before, .welcome-bubble::after { position: absolute; content: ''; border: 2px solid #ffe36a; border-radius: 50%; background: #09205f; }
@@ -809,13 +802,13 @@ html, body { overscroll-behavior-y: none; }.quote-loading { touch-action: none; 
 @keyframes welcome-cat-journey {
   0% { left: calc(100vw - 86px); top: calc(100dvh - 176px); transform: scale(.82) rotate(12deg); opacity: 0; }
   9% { opacity: 1; }
-  10% { left: calc(50vw - 37px); top: calc(50dvh - 97px); transform: scale(5) rotate(0deg); opacity: 1; }
-  92% { left: calc(50vw - 37px); top: calc(50dvh - 97px); transform: scale(5) rotate(0deg); opacity: 1; }
+  10% { left: calc(50vw - 37px); top: calc(50dvh - 97px); transform: scale(4) rotate(0deg); opacity: 1; }
+  92% { left: calc(50vw - 37px); top: calc(50dvh - 97px); transform: scale(4) rotate(0deg); opacity: 1; }
   98% { left: calc(100vw - 86px); top: calc(100dvh - 176px); transform: scale(1) rotate(-7deg); opacity: 1; }
   100% { left: calc(100vw - 86px); top: calc(100dvh - 176px); transform: scale(1) rotate(0deg); opacity: 0; }
 }
 @keyframes welcome-bubble-pop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@media (prefers-reduced-motion: reduce) { .welcome-cat-tail { animation-duration: 1.4s; } }
+@media (prefers-reduced-motion: reduce) { .welcome-cat { animation-duration: 5s; } }
 
 .welcome-particles { position: fixed !important; z-index: 4 !important; inset: 0; pointer-events: none; overflow: hidden; }
 .welcome-particles i { position: absolute; left: 50%; top: calc(50dvh - 60px); width: 9px; height: 9px; border-radius: 50%; background: #fff1a6; box-shadow: 0 0 12px 3px rgba(255,222,92,.8), 0 0 28px rgba(97,176,255,.8); opacity: 0; animation: welcome-particle-burst 1.55s cubic-bezier(.15,.75,.25,1) 1.68s both; }
