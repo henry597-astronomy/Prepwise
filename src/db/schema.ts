@@ -6,6 +6,7 @@ import { sat2017Packages } from './sat-2017';
 import { sat2018Packages } from './sat-2018';
 import { chemistry2018Packages } from './chemistry-2018';
 import { chemistry2017Packages } from './chemistry-2017';
+import { mathematics2017Packages } from './math-2017';
 
 export type SyncState = 'synced' | 'pending' | 'failed';
 
@@ -222,6 +223,10 @@ export async function seedDemoData() {
   }
   for (const [examId, packageData] of Object.entries(chemistry2017Packages)) {
     await db.exams.put({ id: examId, subjectId: 'chemistry', title: packageData.title, year: packageData.year, questionCount: packageData.questions.length, durationMinutes: packageData.durationMinutes, packageVersion: '2017.1', downloaded: true, updatedAt: Date.now() });
+    await db.questions.bulkPut(packageData.questions.map((question, index) => ({ id: `${examId}-q-${question.sourceNumber}`, examId, order: index + 1, prompt: question.prompt, options: question.options, answerIndex: question.answerIndex, explanation: question.explanation, figure: question.figure })));
+  }
+  for (const [examId, packageData] of Object.entries(mathematics2017Packages)) {
+    await db.exams.put({ id: examId, subjectId: 'math', title: packageData.title, year: packageData.year, questionCount: packageData.questions.length, durationMinutes: packageData.durationMinutes, packageVersion: '2017.1', downloaded: true, updatedAt: Date.now() });
     await db.questions.bulkPut(packageData.questions.map((question, index) => ({ id: `${examId}-q-${question.sourceNumber}`, examId, order: index + 1, prompt: question.prompt, options: question.options, answerIndex: question.answerIndex, explanation: question.explanation, figure: question.figure })));
   }
   if ((await db.downloads.count()) === 0) {
