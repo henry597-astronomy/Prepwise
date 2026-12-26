@@ -9,6 +9,7 @@ import { AuthPage, clearLocalSession, hasLocalSession } from '@/features/auth/Au
 import { FloatingAssistant } from '@/components/FloatingAssistant';
 import { isPetAvatar, isPetTheme, type PetAvatar, type PetTheme } from '@/components/petPreferences';
 import { ResourcesPage } from '@/features/resources/ResourcesPage';
+import { SettingsPage, type TextSize } from '@/features/settings/SettingsPage';
 
 type PetPreferences = {
   petAvatar: PetAvatar;
@@ -29,6 +30,10 @@ function Shell({ onLogout, petAvatar, petTheme }: { onLogout: () => void; petAva
 export default function App() {
   const [authenticated, setAuthenticated] = useState(hasLocalSession);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('prepwise-theme') as 'dark' | 'light') ?? 'dark');
+  const [textSize, setTextSize] = useState<TextSize>(() => {
+    const stored = localStorage.getItem('prepwise-text-size');
+    return stored === 'small' || stored === 'large' ? stored : 'medium';
+  });
   const [petAvatar, setPetAvatar] = useState<PetAvatar>(() => {
     const stored = localStorage.getItem('prepwise-pet-avatar');
     return isPetAvatar(stored) ? stored : 'cat';
@@ -42,6 +47,11 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('prepwise-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.dataset.textSize = textSize;
+    localStorage.setItem('prepwise-text-size', textSize);
+  }, [textSize]);
 
   useEffect(() => { localStorage.setItem('prepwise-pet-avatar', petAvatar); }, [petAvatar]);
   useEffect(() => { localStorage.setItem('prepwise-pet-theme', petTheme); }, [petTheme]);
@@ -65,7 +75,8 @@ export default function App() {
         <Route path="/" element={<DashboardPage />} />
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/exams" element={<ResourcesPage />} />
-        <Route path="/profile" element={<ProfilePage theme={theme} onThemeChange={setTheme} onLogout={logout} {...petPreferences} />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/settings" element={<SettingsPage theme={theme} onThemeChange={setTheme} textSize={textSize} onTextSizeChange={setTextSize} onLogout={logout} {...petPreferences} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
