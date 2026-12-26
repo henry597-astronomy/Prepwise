@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowLeft, ArrowRight, BookOpen, Check, LockKeyhole } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { db, type Exam, type Subject } from '@/db/schema';
+import { db, orderSubjects, type Exam, type Subject } from '@/db/schema';
 import { IconBadge } from '@/components/IconBadge';
 
 function SubjectCard({ subject, examCount, onSelect }: { subject: Subject; examCount: number; onSelect: () => void }) {
@@ -25,7 +25,7 @@ function YearCard({ exam, subject, onPractice }: { exam: Exam; subject: Subject;
 
 export function ExamsPage() {
   const exams = useLiveQuery(() => db.exams.toArray(), [], []) ?? [];
-  const subjects = useLiveQuery(() => db.subjects.toArray(), [], []) ?? [];
+  const subjects = useLiveQuery(() => db.subjects.toArray().then(orderSubjects), [], []) ?? [];
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>();
   const selectedSubject = subjects.find((subject) => subject.id === selectedSubjectId);
   const subjectExams = exams.filter((exam) => exam.subjectId === selectedSubjectId).sort((a, b) => b.year - a.year);

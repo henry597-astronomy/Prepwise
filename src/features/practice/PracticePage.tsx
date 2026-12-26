@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, RotateCcw, Save, Star } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { completeAttempt, createAttempt, db, toggleBookmark, type Exam, type Question, type Response as PracticeResponse, type Subject } from '@/db/schema';
+import { completeAttempt, createAttempt, db, orderSubjects, toggleBookmark, type Exam, type Question, type Response as PracticeResponse, type Subject } from '@/db/schema';
 import { answerQuestion, loadPracticeQuestions } from './practice-data';
 import { IconBadge } from '@/components/IconBadge';
 
@@ -58,7 +58,7 @@ function PracticeChooser({ subjects, exams, mode, onModeChange, onChoose }: { su
 export function PracticePage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const subjects = useLiveQuery(() => db.subjects.toArray(), [], []) ?? [];
+  const subjects = useLiveQuery(() => db.subjects.toArray().then(orderSubjects), [], []) ?? [];
   const exams = useLiveQuery(() => db.exams.toArray(), [], []) ?? [];
   const requestedExamId = searchParams.get('exam');
   const requestedQuestionId = searchParams.get('question');
@@ -165,6 +165,7 @@ export function PracticePage() {
         <span className="option-letter">{String.fromCharCode(65 + index)}</span>{option}{sessionMode === 'practice' && submitted && current.answerIndex !== null && index === current.answerIndex && <CheckCircle2 size={18} />}
       </button>)}</div>
       {sessionMode === 'practice' && submitted && current.answerIndex !== null && <div className={`explanation ${selected === current.answerIndex ? 'correct' : 'incorrect'}`}><strong>{selected === current.answerIndex ? 'Correct answer' : 'Review this one'}</strong><p>{current.explanation}</p></div>}
+      {sessionMode === 'practice' && submitted && current.answerIndex === null && current.explanation && <div className="explanation incorrect"><strong>Source answer unavailable</strong><p>{current.explanation}</p></div>}
     </article>}
     <div className="practice-actions"><button className="secondary-button" onClick={() => setCurrentIndex((value) => Math.max(0, value - 1))} disabled={currentIndex === 0 || (selected !== undefined && !submitted)}><ArrowLeft size={17} /> Previous</button>
       {submitted ? <button className="primary-button" onClick={nextQuestion}>{currentIndex === questions.length - 1 ? sessionMode === 'exam' ? 'Finish exam' : 'Finish practice' : 'Next question'} <ArrowRight size={17} /></button> : <button className="primary-button" onClick={submitAnswer} disabled={selected === undefined}>{sessionMode === 'exam' ? 'Save answer' : 'Check answer'} <CheckCircle2 size={17} /></button>}

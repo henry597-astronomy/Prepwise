@@ -1,6 +1,6 @@
-import { Atom, BarChart3, BookOpen, Calculator, Dna, FlaskConical, Globe2, Lightbulb, Play, Target } from 'lucide-react';
+import { Atom, BarChart3, BookOpen, Calculator, Dna, FlaskConical, GraduationCap, Globe2, Lightbulb, Play, Target } from 'lucide-react';
 
-const icons = { calculator: Calculator, atom: Atom, flask: FlaskConical, dna: Dna, globe: Globe2, target: Target, exams: BookOpen, practice: BarChart3, ai: Lightbulb, resources: BookOpen, play: Play };
+const icons = { calculator: Calculator, atom: Atom, flask: FlaskConical, dna: Dna, globe: Globe2, graduationCap: GraduationCap, target: Target, exams: BookOpen, practice: BarChart3, ai: Lightbulb, resources: BookOpen, play: Play };
 
 type IconBadgeProps = { name: keyof typeof icons; color: string; size?: 'small' | 'large' };
 
