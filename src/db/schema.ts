@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie';
 import { physics2018Packages } from './physics-2018';
+import { biology2017Packages } from './biology-2017';
 import { biology2018Packages } from './biology-2018';
 
 export type SyncState = 'synced' | 'pending' | 'failed';
@@ -178,6 +179,10 @@ export async function seedDemoData() {
   }
   for (const [examId, packageData] of Object.entries(biology2018Packages)) {
     await db.exams.put({ id: examId, subjectId: 'biology', title: packageData.title, year: packageData.year, questionCount: packageData.questions.length, durationMinutes: packageData.durationMinutes, packageVersion: '2018.1', downloaded: true, updatedAt: Date.now() });
+    await db.questions.bulkPut(packageData.questions.map((question, index) => ({ id: `${examId}-q-${question.sourceNumber}`, examId, order: index + 1, prompt: question.prompt, options: question.options, answerIndex: question.answerIndex, explanation: question.explanation, figure: question.figure })));
+  }
+  for (const [examId, packageData] of Object.entries(biology2017Packages)) {
+    await db.exams.put({ id: examId, subjectId: 'biology', title: packageData.title, year: packageData.year, questionCount: packageData.questions.length, durationMinutes: packageData.durationMinutes, packageVersion: '2017.1', downloaded: true, updatedAt: Date.now() });
     await db.questions.bulkPut(packageData.questions.map((question, index) => ({ id: `${examId}-q-${question.sourceNumber}`, examId, order: index + 1, prompt: question.prompt, options: question.options, answerIndex: question.answerIndex, explanation: question.explanation, figure: question.figure })));
   }
   if ((await db.downloads.count()) === 0) {
