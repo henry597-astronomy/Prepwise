@@ -2,6 +2,8 @@ import Dexie, { type Table } from 'dexie';
 import { physics2018Packages } from './physics-2018';
 import { biology2017Packages } from './biology-2017';
 import { biology2018Packages } from './biology-2018';
+import { sat2017Packages } from './sat-2017';
+import { sat2018Packages } from './sat-2018';
 
 export type SyncState = 'synced' | 'pending' | 'failed';
 
@@ -141,12 +143,26 @@ const demoProfile: StudentProfile = {
 };
 
 const demoSubjects: Subject[] = [
+  { id: 'sat', slug: 'sat', name: 'SAT', shortName: 'SAT', color: '#e45b5b', icon: 'graduationCap', completedPercent: 0, updatedAt: Date.now() },
   { id: 'math', slug: 'mathematics', name: 'Mathematics', shortName: 'Maths', color: '#2f6bff', icon: 'calculator', completedPercent: 72, updatedAt: Date.now() },
   { id: 'physics', slug: 'physics', name: 'Physics', shortName: 'Physics', color: '#8d55ff', icon: 'atom', completedPercent: 48, updatedAt: Date.now() },
   { id: 'chemistry', slug: 'chemistry', name: 'Chemistry', shortName: 'Chem', color: '#17be83', icon: 'flask', completedPercent: 61, updatedAt: Date.now() },
   { id: 'biology', slug: 'biology', name: 'Biology', shortName: 'Bio', color: '#ff961f', icon: 'dna', completedPercent: 36, updatedAt: Date.now() },
   { id: 'english', slug: 'english', name: 'English', shortName: 'English', color: '#10b9a4', icon: 'globe', completedPercent: 54, updatedAt: Date.now() },
 ];
+
+const subjectRank: Record<string, number> = {
+  sat: 0,
+  math: 1,
+  physics: 2,
+  chemistry: 3,
+  biology: 4,
+  english: 5,
+};
+
+export function orderSubjects(subjects: Subject[]) {
+  return [...subjects].sort((a, b) => (subjectRank[a.id] ?? 999) - (subjectRank[b.id] ?? 999));
+}
 
 const demoExams: Exam[] = [
   { id: 'math-2025-p1', subjectId: 'math', title: 'Mathematics Paper 1 · local fixture', year: 2025, questionCount: 3, durationMinutes: 12, packageVersion: '2025.1', downloaded: true, updatedAt: Date.now() },
@@ -164,7 +180,12 @@ const demoQuestions: Question[] = [
 export async function seedDemoData() {
   const profile = await db.profiles.get(demoProfile.id);
   if (!profile) await db.profiles.add(demoProfile);
-  if ((await db.subjects.count()) === 0) await db.subjects.bulkAdd(demoSubjects);
+  if ((await db.subjects.count()) === 0) {
+    await db.subjects.bulkAdd(demoSubjects);
+  } else {
+    const satSubject = demoSubjects.find((subject) => subject.id === 'sat');
+    if (satSubject && !(await db.subjects.get(satSubject.id))) await db.subjects.put(satSubject);
+  }
   if ((await db.exams.count()) === 0) await db.exams.bulkAdd(demoExams);
   if ((await db.questions.count()) === 0) await db.questions.bulkAdd(demoQuestions);
   const physicsSubject = demoSubjects.find((subject) => subject.id === 'physics');
@@ -183,6 +204,14 @@ export async function seedDemoData() {
   }
   for (const [examId, packageData] of Object.entries(biology2017Packages)) {
     await db.exams.put({ id: examId, subjectId: 'biology', title: packageData.title, year: packageData.year, questionCount: packageData.questions.length, durationMinutes: packageData.durationMinutes, packageVersion: '2017.1', downloaded: true, updatedAt: Date.now() });
+    await db.questions.bulkPut(packageData.questions.map((question, index) => ({ id: `${examId}-q-${question.sourceNumber}`, examId, order: index + 1, prompt: question.prompt, options: question.options, answerIndex: question.answerIndex, explanation: question.explanation, figure: question.figure })));
+  }
+  for (const [examId, packageData] of Object.entries(sat2018Packages)) {
+    await db.exams.put({ id: examId, subjectId: 'sat', title: packageData.title, year: packageData.year, questionCount: packageData.questions.length, durationMinutes: packageData.durationMinutes, packageVersion: '2018.1', downloaded: true, updatedAt: Date.now() });
+    await db.questions.bulkPut(packageData.questions.map((question, index) => ({ id: `${examId}-q-${question.sourceNumber}`, examId, order: index + 1, prompt: question.prompt, options: question.options, answerIndex: question.answerIndex, explanation: question.explanation, figure: question.figure })));
+  }
+  for (const [examId, packageData] of Object.entries(sat2017Packages)) {
+    await db.exams.put({ id: examId, subjectId: 'sat', title: packageData.title, year: packageData.year, questionCount: packageData.questions.length, durationMinutes: packageData.durationMinutes, packageVersion: '2017.1', downloaded: true, updatedAt: Date.now() });
     await db.questions.bulkPut(packageData.questions.map((question, index) => ({ id: `${examId}-q-${question.sourceNumber}`, examId, order: index + 1, prompt: question.prompt, options: question.options, answerIndex: question.answerIndex, explanation: question.explanation, figure: question.figure })));
   }
   if ((await db.downloads.count()) === 0) {
