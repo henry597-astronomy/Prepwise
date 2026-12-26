@@ -34,15 +34,15 @@ export const mathematics2017Packages = {
   },
   {
     "sourceNumber": 3,
-    "prompt": "If x = 0.424424442... and y = 0.242242224... then the fraction form of x + y is equal",
+    "prompt": "If x = 0.424242442... and y = 0.242242224... then the fraction form of x + y is equal",
     "options": [
       "6/10",
       "3/4",
       "2/3",
       "4/5"
     ],
-    "answerIndex": 2,
-    "explanation": "Add the two non-terminating decimals digit by digit. 1. x = 0.424424442\\dots 2. y = 0.242242224\\dots 3. x + y = 0.666666666\\dots = \\frac{6}{9} = \\frac{2}{3}"
+    "answerIndex": null,
+    "explanation": "Source audit: The printed values are x = 0.424242442... and y = 0.242242224.... They are not the repeating expansions 0.424242... and 0.242424..., whose sum would be 2/3 (option C). The ellipses do not specify a repeating pattern, so no unique fraction follows as printed. The supplied key C is retained for reference; answerIndex is null."
   },
   {
     "sourceNumber": 4,
@@ -90,7 +90,7 @@ export const mathematics2017Packages = {
       "(3 − √5)/(3 − √5)"
     ],
     "answerIndex": 3,
-    "explanation": "To rationalize a denominator of the form a + \\sqrt{b}, multiply the numerator and denominator by its conjugate, a - \\sqrt{b}. Here, the rationalizing factor is \\frac{3 - \\sqrt{5}}{3 - \\sqrt{5}}.\nSource note: Each printed option is a ratio equal to 1, while the supplied key D and explanation are retained."
+    "explanation": "Multiply by the conjugate over itself: 7/(3 + √5) × (3 − √5)/(3 − √5) = 7(3 − √5)/(9 − 5) = 7(3 − √5)/4. Option D is therefore correct. Although this ratio equals 1 numerically, its conjugate form is exactly what rationalizes the denominator; the other options do not provide the required conjugate."
   },
   {
     "sourceNumber": 8,
@@ -317,8 +317,8 @@ export const mathematics2017Packages = {
       "{x: x = 5}",
       "{x: 9/2 ≤ x < 5}"
     ],
-    "answerIndex": 0,
-    "explanation": "By definition of the greatest integer function, [u] = n \\iff n \\le u < n + 1. 1. 6 \\le 2x - 3 < 7 2. Add 3: 9 \\le 2x < 10 3. Divide by 2: \\frac{9}{2} \\le x < 5\nSource note: Supplied answer line: A (Note: Options A and D are printed identically in the exam booklet.)\nSource note: Options A and D are printed identically; the supplied key A is retained."
+    "answerIndex": null,
+    "explanation": "By the greatest integer definition, 6 ≤ 2x − 3 < 7, so 9/2 ≤ x < 5. Options A and D are printed identically and both give this correct interval, so there is no unique answer. The supplied key A is retained only as source information; answerIndex is null. Source key trail: Answer.pdf=A; audited answerIndex=none."
   },
   {
     "sourceNumber": 27,
@@ -390,7 +390,7 @@ export const mathematics2017Packages = {
       "(3, 4) ∪ (12, ∞)"
     ],
     "answerIndex": 3,
-    "explanation": "Move all terms to one side and create a sign chart. 1. \\frac{x^2 - 6x}{x - 12} - 1 > 0 \\implies \\frac{x^2 - 7x + 12}{x - 12} > 0 \\implies \\frac{(x - 3)(x - 4)}{x - 12} > 0 2. Critical points: x = 3, 4, 12. 3. Testing intervals: ■ x < 3: (-)/(-) = - ■ 3 < x < 4: (-)(-)/(-) = + ■ 4 < x < 12: (+)(-)/(-) = + (Wait: for x=5, (2)(1)/(-7) < 0) \\implies - ■ x > 12: (+)(+)/(+) = + 4. Positive intervals: (3, 4) \\cup (12, \\infty).\nSource note: The supplied explanation includes its own sign-chart correction; it is preserved as printed."
+    "explanation": "Move all terms to one side: (x² − 6x)/(x − 12) − 1 > 0 becomes (x² − 7x + 12)/(x − 12) > 0, or (x − 3)(x − 4)/(x − 12) > 0. The signs on (−∞,3), (3,4), (4,12), and (12,∞) are −, +, −, + respectively. Thus the solution is (3,4) ∪ (12,∞), option D. Source note: Answer.pdf contains incorrect intermediate sign-chart entries, but its final key D is correct."
   },
   {
     "sourceNumber": 33,
@@ -426,7 +426,7 @@ export const mathematics2017Packages = {
       "The graph of f(x) has no y-intercept."
     ],
     "answerIndex": 3,
-    "explanation": "Factor f(x) = \\frac{1 - x^2}{x^2 - x} = \\frac{-(x - 1)(x + 1)}{x(x - 1)} = -\\frac{x + 1}{x} (for x \\neq 1). Since f(0) is undefined, the graph has no y-intercept."
+    "explanation": "Factor f(x) = (1 − x²)/(x² − x) = −(x − 1)(x + 1)/(x(x − 1)) = −(x + 1)/x for x ≠ 0,1. The factor x − 1 cancels with a removable hole at x = 1, while x = 0 remains a vertical asymptote. Since f(0) is undefined, the graph has no y-intercept, option D."
   },
   {
     "sourceNumber": 36,
@@ -437,8 +437,8 @@ export const mathematics2017Packages = {
       "4",
       "5"
     ],
-    "answerIndex": 3,
-    "explanation": "Equate corresponding elements from A = B. 1. a + b = 6 2. a - b = 4 3. Add the equations: 2a = 10 \\implies a = 5\nSource note: The printed matrices also require 3 = 8 in the top-left entries, while the supplied explanation derives a = 5 from other entries; both are retained."
+    "answerIndex": null,
+    "explanation": "Equating the other corresponding entries gives a + b = 6 and a − b = 4, hence a = 5 and b = 1. But the top-left entries simultaneously require 3 = 8, so A = B is impossible for every value of a. The supplied key D (5) comes only from the consistent subset of equations and is not a valid answer to the printed question; answerIndex is null. Source key trail: Answer.pdf=D; audited answerIndex=none."
   },
   {
     "sourceNumber": 37,
@@ -509,8 +509,8 @@ export const mathematics2017Packages = {
       "30m",
       "35m"
     ],
-    "answerIndex": 1,
-    "explanation": "Let the shortest side be x. Then the middle side is 3x and the largest side is x + 20. 1. x + 3x + (x + 20) = 50 2. 5x + 20 = 50 \\implies 5x = 30 \\implies x = 6 3. Largest side: x + 20 = 6 + 20 = 26\\text{ m}"
+    "answerIndex": null,
+    "explanation": "The perimeter equations give shortest side x = 6, middle side 3x = 18, and largest side x + 20 = 26. However, 6 + 18 = 24 < 26, violating the triangle inequality. No triangle with the stated properties exists, so the supplied key B (26 m) is not a valid answer to the printed question; answerIndex is null. Source key trail: Answer.pdf=B; audited answerIndex=none."
   },
   {
     "sourceNumber": 43,
@@ -553,12 +553,12 @@ export const mathematics2017Packages = {
     "prompt": "Which of the following relation holds for the sequence −8, −2, 4, 10, ...?",
     "options": [
       "aₙ = aₙ₋₁ − 6",
-      "B. aₙ = aₙ₋₁ + 6",
+      "aₙ = aₙ₋₁ + 6",
       "aₙ = aₙ₋₁ − 3",
       "aₙ = aₙ₋₁ − 3"
     ],
     "answerIndex": 1,
-    "explanation": "Each term is obtained by adding 6 to the previous term (-2 - (-8) = 6, 4 - (-2) = 6). Thus, a_n = a_{n-1} + 6.\nSource note: The printed B option repeats the label B, and options C and D are identical; the supplied content is retained."
+    "explanation": "Each term is obtained by adding 6 to the previous term: −2 − (−8) = 6 and 4 − (−2) = 6. Thus aₙ = aₙ₋₁ + 6, option B. Source note: the exam repeats the B label on option B and prints options C and D identically. The stray label is removed for readability; option B remains the unique correct answer."
   },
   {
     "sourceNumber": 47,
@@ -678,7 +678,7 @@ export const mathematics2017Packages = {
       "2"
     ],
     "answerIndex": null,
-    "explanation": "Differentiate f(x) = x^3 + x^{1/2} and evaluate at x = 1. 1. f'(x) = 3x^2 + \\frac{1}{2\\sqrt{x}} 2. f'(1) = 3(1)^2 + \\frac{1}{2\\sqrt{1}} = 3 + \\frac{1}{2} = \\frac{7}{2} = 3.5\nSource note: Supplied answer line: 3.5 (\\frac{7}{2}) (Note: None of the printed options match the exact value; B is likely a typo in the exam paper.)\nSource note: No printed option matches 3.5 (7/2), so answerIndex is null rather than inferring a correction."
+    "explanation": "Differentiate f(x) = x³ + √x: f′(x) = 3x² + 1/(2√x). At x = 1, f′(1) = 3 + 1/2 = 7/2 = 3.5. No printed option matches 7/2, so the supplied numerical answer cannot be mapped to a selectable key; answerIndex is null. Source key trail: Answer.pdf=3.5 (7/2); audited answerIndex=none."
   },
   {
     "sourceNumber": 57,
