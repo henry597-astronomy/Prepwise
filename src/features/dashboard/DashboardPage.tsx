@@ -53,7 +53,7 @@ export function DashboardPage() {
 
   if (showWelcome) return <div className="quote-splash quote-loading welcome-splash" role="status" aria-busy="true">
     <div className="welcome-brand"><img className="quote-splash-logo" src="/icons/intetance-logo-192.png" alt="" /><span>Prepwise<span>.</span></span></div>
-    <div className="welcome-cat-intro" aria-hidden="true"><img className="welcome-cat-tail" src="/icons/assistant-professor-cat-tail.png" alt="" /><img className="welcome-cat-body" src="/icons/assistant-professor-cat-body.png" alt="" /></div>
+    <div className="welcome-cat-intro" aria-hidden="true"><img className="welcome-cat" src="/icons/assistant-professor-cat.png" alt="" /></div>
     <div className="welcome-particles" aria-hidden="true">{Array.from({ length: 16 }, (_, index) => <i key={index} />)}</div>
     <div className="welcome-conversation" role="status" aria-live="polite">
       {welcomeLine === 1 && <p key="name" className="welcome-bubble">Hi, {displayName}!</p>}

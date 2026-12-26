@@ -157,8 +157,7 @@ export function FloatingAssistant({ petAvatar, petTheme }: FloatingAssistantProp
   ><span className="pet-character-stage" aria-hidden="true">
       {petAvatar === 'cat'
         ? <>
-            <img className="pet-tail-layer" src="/icons/assistant-professor-cat-tail.png" alt="" draggable="false" />
-            <img className="pet-image cat-body-image" src="/icons/assistant-professor-cat-body.png" alt="" draggable="false" />
+            <img className="pet-image cat-complete-image" src="/icons/assistant-professor-cat.png" alt="" draggable="false" />
             <span className="pet-cat-gaze"><i /><i /></span>
             <span className="pet-cat-blink"><i /><i /></span>
           </>
