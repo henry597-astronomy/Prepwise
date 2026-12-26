@@ -166,9 +166,10 @@ export function PracticePage() {
       </button>)}</div>
       {sessionMode === 'practice' && submitted && current.answerIndex !== null && <div className={`explanation ${selected === current.answerIndex ? 'correct' : 'incorrect'}`}><strong>{selected === current.answerIndex ? 'Correct answer' : 'Review this one'}</strong><p>{current.explanation}</p></div>}
       {sessionMode === 'practice' && submitted && current.answerIndex === null && current.explanation && <div className="explanation incorrect"><strong>Source answer unavailable</strong><p>{current.explanation}</p></div>}
+      {current.options.length === 0 && current.explanation && <div className="explanation incorrect"><strong>Source question unavailable</strong><p>{current.explanation}</p></div>}
     </article>}
     <div className="practice-actions"><button className="secondary-button" onClick={() => setCurrentIndex((value) => Math.max(0, value - 1))} disabled={currentIndex === 0 || (selected !== undefined && !submitted)}><ArrowLeft size={17} /> Previous</button>
-      {submitted ? <button className="primary-button" onClick={nextQuestion}>{currentIndex === questions.length - 1 ? sessionMode === 'exam' ? 'Finish exam' : 'Finish practice' : 'Next question'} <ArrowRight size={17} /></button> : <button className="primary-button" onClick={submitAnswer} disabled={selected === undefined}>{sessionMode === 'exam' ? 'Save answer' : 'Check answer'} <CheckCircle2 size={17} /></button>}
+      {current.options.length === 0 ? <button className="primary-button" onClick={nextQuestion}>Next question <ArrowRight size={17} /></button> : submitted ? <button className="primary-button" onClick={nextQuestion}>{currentIndex === questions.length - 1 ? sessionMode === 'exam' ? 'Finish exam' : 'Finish practice' : 'Next question'} <ArrowRight size={17} /></button> : <button className="primary-button" onClick={submitAnswer} disabled={selected === undefined}>{sessionMode === 'exam' ? 'Save answer' : 'Check answer'} <CheckCircle2 size={17} /></button>}
     </div>
     <p className="save-note"><Save size={14} /> Answer saved on this device first · {answeredCount} saved</p>
   </div>;
