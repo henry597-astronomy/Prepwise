@@ -8,6 +8,7 @@ import { chemistry2018Packages } from './chemistry-2018';
 import { chemistry2017Packages } from './chemistry-2017';
 import { mathematics2017Packages } from './math-2017';
 import { mathematics2018Packages } from './math-2018';
+import { english2018Packages } from './english-2018';
 
 export type SyncState = 'synced' | 'pending' | 'failed';
 
@@ -168,20 +169,65 @@ export function orderSubjects(subjects: Subject[]) {
   return [...subjects].sort((a, b) => (subjectRank[a.id] ?? 999) - (subjectRank[b.id] ?? 999));
 }
 
-const demoExams: Exam[] = [
-  { id: 'math-2025-p1', subjectId: 'math', title: 'Mathematics Paper 1 · local fixture', year: 2025, questionCount: 3, durationMinutes: 12, packageVersion: '2025.1', downloaded: true, updatedAt: Date.now() },
-  { id: 'math-2024-p1', subjectId: 'math', title: 'Mathematics Paper 1', year: 2024, questionCount: 40, durationMinutes: 90, packageVersion: '2024.1', downloaded: false, updatedAt: Date.now() },
-  { id: 'physics-2025-p1', subjectId: 'physics', title: 'Physics Paper 1', year: 2025, questionCount: 35, durationMinutes: 90, packageVersion: '2025.1', downloaded: false, updatedAt: Date.now() },
-  { id: 'chemistry-2025-p1', subjectId: 'chemistry', title: 'Chemistry Paper 1', year: 2025, questionCount: 35, durationMinutes: 90, packageVersion: '2025.1', downloaded: false, updatedAt: Date.now() },
+// These IDs belonged to demo fixtures rather than released exam packages. Keep
+// their IDs here so upgrades also clean browsers that already seeded them.
+const obsoleteExamIds: string[] = [
+  'math-2025-p1',
+  'math-2024-p1',
+  'physics-2025-p1',
+  'chemistry-2025-p1',
 ];
+const obsoleteQuestionIds: string[] = ['q-math-1', 'q-math-2', 'q-math-3'];
+const obsoleteDownloadIds: string[] = ['download-math-2025'];
 
-const demoQuestions: Question[] = [
-  { id: 'q-math-1', examId: 'math-2025-p1', order: 1, prompt: 'If f(x) = 2x² − 3x + 1, what is f(2)?', options: ['1', '3', '5', '7'], answerIndex: 1, explanation: 'Substitute x = 2: 2(4) − 3(2) + 1 = 8 − 6 + 1 = 3.' },
-  { id: 'q-math-2', examId: 'math-2025-p1', order: 2, prompt: 'A sequence starts 4, 7, 10, 13. Which expression gives its nth term?', options: ['3n − 1', '3n + 1', '4n − 1', 'n + 3'], answerIndex: 1, explanation: 'The common difference is 3 and the first term is 4, so aₙ = 4 + (n − 1)3 = 3n + 1. Use the first term to validate the expression.' },
-  { id: 'q-math-3', examId: 'math-2025-p1', order: 3, prompt: 'Which transformation maps y = x² to y = (x − 2)² + 3?', options: ['2 left, 3 down', '2 right, 3 up', '2 left, 3 up', '2 right, 3 down'], answerIndex: 1, explanation: 'The minus sign inside the bracket shifts the graph right by 2, and +3 outside shifts it up by 3.' },
-];
+async function removeObsoleteFixtures() {
+  await db.transaction(
+    'rw',
+    [db.exams, db.questions, db.attempts, db.responses, db.bookmarks, db.syncQueue, db.downloads],
+    async () => {
+      const examQuestions = await db.questions.where('examId').anyOf(obsoleteExamIds).toArray();
+      const fixtureQuestions = await db.questions.where('id').anyOf(obsoleteQuestionIds).toArray();
+      const questionIds = [...new Set([...examQuestions, ...fixtureQuestions].map((question) => question.id))];
+      const attempts = await db.attempts.where('examId').anyOf(obsoleteExamIds).toArray();
+      const attemptIds = attempts.map((attempt) => attempt.id);
+      const attemptIdSet = new Set(attemptIds);
+      const responseById = new Map<string, Response>();
+
+      if (attemptIds.length) {
+        const responses = await db.responses.where('attemptId').anyOf(attemptIds).toArray();
+        responses.forEach((response) => responseById.set(response.id, response));
+      }
+      if (questionIds.length) {
+        const responses = await db.responses.where('questionId').anyOf(questionIds).toArray();
+        responses.forEach((response) => responseById.set(response.id, response));
+      }
+      const responseIds = new Set(responseById.keys());
+      const bookmarkById = new Map<string, Bookmark>();
+      if (questionIds.length) {
+        const bookmarks = await db.bookmarks.where('questionId').anyOf(questionIds).toArray();
+        bookmarks.forEach((bookmark) => bookmarkById.set(bookmark.id, bookmark));
+      }
+      const bookmarkIds = [...bookmarkById.keys()];
+      const bookmarkIdSet = new Set(bookmarkIds);
+      const staleQueueItems = (await db.syncQueue.toArray()).filter((item) =>
+        (item.entity === 'attempt' && attemptIdSet.has(item.entityId))
+        || (item.entity === 'response' && responseIds.has(item.entityId))
+        || (item.entity === 'bookmark' && bookmarkIdSet.has(item.entityId)),
+      );
+
+      await db.questions.bulkDelete(questionIds);
+      await db.exams.bulkDelete(obsoleteExamIds);
+      await db.attempts.bulkDelete(attemptIds);
+      await db.responses.bulkDelete([...responseIds]);
+      await db.bookmarks.bulkDelete(bookmarkIds);
+      await db.downloads.bulkDelete(obsoleteDownloadIds);
+      await db.syncQueue.bulkDelete(staleQueueItems.map((item) => item.id));
+    },
+  );
+}
 
 export async function seedDemoData() {
+  await removeObsoleteFixtures();
   const profile = await db.profiles.get(demoProfile.id);
   if (!profile) await db.profiles.add(demoProfile);
   if ((await db.subjects.count()) === 0) {
@@ -190,8 +236,6 @@ export async function seedDemoData() {
     const satSubject = demoSubjects.find((subject) => subject.id === 'sat');
     if (satSubject && !(await db.subjects.get(satSubject.id))) await db.subjects.put(satSubject);
   }
-  if ((await db.exams.count()) === 0) await db.exams.bulkAdd(demoExams);
-  if ((await db.questions.count()) === 0) await db.questions.bulkAdd(demoQuestions);
   const physicsSubject = demoSubjects.find((subject) => subject.id === 'physics');
   if (physicsSubject) await db.subjects.put(physicsSubject);
   const biologySubject = demoSubjects.find((subject) => subject.id === 'biology');
@@ -234,9 +278,12 @@ export async function seedDemoData() {
     await db.exams.put({ id: examId, subjectId: 'math', title: packageData.title, year: packageData.year, questionCount: packageData.questions.length, durationMinutes: packageData.durationMinutes, packageVersion: '2018.1', downloaded: true, updatedAt: Date.now() });
     await db.questions.bulkPut(packageData.questions.map((question, index) => ({ id: `${examId}-q-${question.sourceNumber}`, examId, order: index + 1, prompt: question.prompt, options: question.options, answerIndex: question.answerIndex, explanation: question.explanation, figure: question.figure })));
   }
+  for (const [examId, packageData] of Object.entries(english2018Packages)) {
+    await db.exams.put({ id: examId, subjectId: 'english', title: packageData.title, year: packageData.year, questionCount: packageData.questions.length, durationMinutes: packageData.durationMinutes, packageVersion: '2018.1', downloaded: true, updatedAt: Date.now() });
+    await db.questions.bulkPut(packageData.questions.map((question, index) => ({ id: `${examId}-q-${question.sourceNumber}`, examId, order: index + 1, prompt: question.prompt, options: question.options, answerIndex: question.answerIndex, explanation: question.explanation, figure: question.figure })));
+  }
   if ((await db.downloads.count()) === 0) {
     await db.downloads.bulkAdd([
-      { id: 'download-math-2025', kind: 'exam-package', label: 'Mathematics 2025', version: 'v2025.1', status: 'ready', sizeLabel: '2.4 MB', updatedAt: Date.now() },
       { id: 'download-video-functions', kind: 'video', label: 'Functions: quick revision', version: '720p', status: 'available', sizeLabel: '38 MB', updatedAt: Date.now() },
     ]);
   }

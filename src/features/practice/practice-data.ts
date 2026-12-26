@@ -1,6 +1,6 @@
 import { db, createAttempt, recordResponse, type Question } from '@/db/schema';
 
-export async function loadPracticeQuestions(examId = 'math-2025-p1') {
+export async function loadPracticeQuestions(examId: string) {
   return db.questions.where('examId').equals(examId).sortBy('order');
 }
 
