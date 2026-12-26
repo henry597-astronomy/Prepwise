@@ -44,7 +44,7 @@ function PracticeChooser({ subjects, exams, mode, onModeChange, onChoose }: { su
 
   return <div className="page inner-page practice-chooser">
     <PracticeModeToolbar mode={mode} onChange={onModeChange} />
-    <header className="inner-header"><div><p className="eyebrow">{mode === 'exam' ? 'Exam mode' : 'Practice mode'}</p><h1>Choose a subject</h1><p className="muted">Choose a subject, then select a paper.</p></div></header>
+    <header className="inner-header"><div><p className="eyebrow">{mode === 'exam' ? 'Exam mode' : 'Practice mode'}</p><h1>Choose a subject</h1></div></header>
     <div className="practice-category-grid">{subjects.map((subject) => {
       const subjectExams = exams.filter((exam) => exam.subjectId === subject.id);
       return <button className={`practice-category-card subject-choice-${subject.slug}`} key={subject.id} onClick={() => setSelectedSubjectId(subject.id)}>
