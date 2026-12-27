@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, BookOpen, Check, LockKeyhole } from 'lucide-reac
 import { Link } from 'react-router-dom';
 import { db, orderSubjects, type Exam, type Subject } from '@/db/schema';
 import { IconBadge } from '@/components/IconBadge';
-import { formatExamDuration } from '@/features/practice/timer';
+import { formatExamTiming } from '@/features/practice/timer';
 
 function SubjectCard({ subject, examCount, onSelect }: { subject: Subject; examCount: number; onSelect: () => void }) {
   return <button className={`subject-choice-card subject-choice-${subject.slug}`} onClick={onSelect}>
@@ -19,7 +19,7 @@ function YearCard({ exam, subject, onPractice }: { exam: Exam; subject: Subject;
     <div className="exam-card-banner"><div className="exam-banner-subject"><IconBadge name={subject.icon as 'calculator'} color={subject.color} size="large" /><span><small>{subject.name} study set</small><strong>{exam.year} practice</strong></span></div><span className="exam-banner-mark">{exam.questionCount} Q</span></div>
     <div className="exam-card-top"><span className="package-label">Package {exam.packageVersion}</span>{exam.downloaded ? <span className="downloaded-label"><Check size={13} /> Offline ready</span> : <span className="downloaded-label"><LockKeyhole size={13} /> Available on device</span>}</div>
     <h2>{exam.year}</h2>
-    <p>{exam.title} · {exam.questionCount} questions · {formatExamDuration(exam)}</p>
+    <p>{exam.title} · {exam.questionCount} questions · {formatExamTiming(exam)}</p>
     <div className="exam-card-footer"><span>{exam.downloaded ? 'Ready to practice offline' : 'Content will be available after import'}</span>{exam.downloaded ? <Link className="ghost-button" to={`/practice?exam=${exam.id}`} onClick={onPractice} aria-label={`Practice ${exam.year}`}><BookOpen size={16} />Practice</Link> : <button className="ghost-button" disabled aria-label={`Practice ${exam.year}`}><LockKeyhole size={16} />Unavailable</button>}</div>
   </article>;
 }
