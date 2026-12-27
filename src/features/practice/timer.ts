@@ -7,12 +7,7 @@ export function getQuestionTimeSeconds(exam: Pick<Exam, 'subjectId'>) {
   return exam.subjectId === 'math' ? MATHEMATICS_QUESTION_TIME_SECONDS : QUESTION_TIME_SECONDS;
 }
 
-export function getExamDurationSeconds(exam: Pick<Exam, 'subjectId'>, questionCount: number) {
-  return Math.max(0, questionCount) * getQuestionTimeSeconds(exam);
-}
-
-export function formatExamDuration(exam: Exam) {
-  const durationSeconds = getExamDurationSeconds(exam, exam.questionCount);
-  if (!durationSeconds) return 'Untimed';
-  return `${Math.round(durationSeconds / 60)} min`;
+export function formatExamTiming(exam: Pick<Exam, 'subjectId' | 'questionCount'>) {
+  if (!exam.questionCount) return 'Untimed';
+  return `${getQuestionTimeSeconds(exam) / 60} min/question`;
 }
